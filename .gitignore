@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Payload: database demo, ảnh upload, biến môi trường
+/denoise.db*
+/media
+.env

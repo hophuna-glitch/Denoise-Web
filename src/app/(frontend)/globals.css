@@ -1,5 +1,18 @@
 @import "tailwindcss";
 @import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "@fontsource/chakra-petch/400.css";
+@import "@fontsource/chakra-petch/500.css";
+@import "@fontsource/chakra-petch/600.css";
+@import "@fontsource/chakra-petch/700.css";
+@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource/ibm-plex-sans-condensed/400.css";
+@import "@fontsource/ibm-plex-sans-condensed/500.css";
+@import "@fontsource/ibm-plex-sans-condensed/600.css";
+@import "@fontsource/ibm-plex-sans-condensed/700.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
 
 :root {
   --bg: #060606;
@@ -25,8 +38,8 @@
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-line: var(--line);
-  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-code);
 }
 
 html {
@@ -324,3 +337,19 @@ textarea:focus-visible {
   .hero-grain::before,
   .hero-grain::after { animation: none; }
 }
+
+/* ---------- Font: chọn trong admin (Thiết kế > Font), gắn qua data-font trên <html> ----------
+   Trình duyệt chỉ tải file của font đang dùng. Cả 4 font đều đủ dấu tiếng Việt. */
+:root {
+  --font-body: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-code: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+:root[data-font="geist"] { --font-body: "Geist Variable", ui-sans-serif, system-ui, sans-serif; --font-code: "Geist Mono Variable", ui-monospace, monospace; }
+:root[data-font="geist"] .t-display { font-weight: 600; letter-spacing: -0.045em; line-height: 0.9; }
+:root[data-font="geist"] .t-h2 { font-weight: 600; letter-spacing: -0.04em; }
+:root[data-font="chakra"] { --font-body: "Chakra Petch", ui-sans-serif, system-ui, sans-serif; --font-code: "JetBrains Mono Variable", ui-monospace, monospace; }
+:root[data-font="chakra"] .t-display { font-weight: 600; letter-spacing: -0.015em; line-height: 0.92; }
+:root[data-font="chakra"] .t-h2 { font-weight: 600; letter-spacing: -0.01em; }
+:root[data-font="plex"] { --font-body: "IBM Plex Sans Condensed", ui-sans-serif, system-ui, sans-serif; --font-code: "IBM Plex Mono", ui-monospace, monospace; }
+:root[data-font="plex"] .t-display { font-weight: 700; letter-spacing: -0.02em; line-height: 0.9; font-size: clamp(44px, 10.4vw, 168px); }
+:root[data-font="plex"] .t-h2 { font-weight: 700; letter-spacing: -0.015em; }

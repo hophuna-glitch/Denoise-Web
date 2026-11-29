@@ -25,6 +25,7 @@ Mặc định cho mọi việc front end ở repo này: `better-design` khi ch�
 - Quyết định lớn: nêu giả định và hỏi trước. Việc nhỏ, rõ: làm luôn.
 - Phương án sáng tạo: đưa 3 hướng, nêu khác biệt, để người dùng chọn.
 - Back end/demo chỉ làm khi người dùng bảo "làm demo".
+- Mỗi lần người dùng yêu cầu sửa gì: cập nhật bản xem thử và hỏi chốt, CHỈ push lên main sau khi họ đồng ý.
 - Toàn bộ số liệu, tên khách, liên hệ trong `src/content/site.ts` là placeholder; không đưa số liệu bịa vào bản public.
 - Skill chạy script cần `pip install`/`npm install`: nói rõ trước khi cài.
 - Không thêm MCP server từ nguồn ngoài mà chưa hỏi.

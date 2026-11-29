@@ -5,20 +5,18 @@ import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { Pill } from "@/components/Pill";
 import { Shot } from "@/components/Shot";
-import { sectors, works } from "@/content/site";
-
-export function generateStaticParams() {
-  return works.map((w) => ({ slug: w.slug }));
-}
+import { getCms } from "@/lib/cms";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
+  const { works } = await getCms();
   const w = works.find((x) => x.slug === slug);
   return { title: w ? `${w.title} | DeNoise Production` : "Dự án | DeNoise Production" };
 }
 
 export default async function WorkPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const { works, content, design } = await getCms();
   const i = works.findIndex((x) => x.slug === slug);
   if (i < 0) notFound();
   const w = works[i];
@@ -26,23 +24,30 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
 
   return (
     <main className="mx-auto max-w-[1440px] px-3 pb-3 sm:px-5">
-      <Nav />
+      <Nav city={content.city || undefined} sections={design.sections} />
 
       <article className="px-2 pt-16 sm:px-6 sm:pt-24">
         <Link href="/#works" className="t-label press inline-block hover:text-fg">
           ← Tất cả dự án
         </Link>
         <p className="t-label mt-10">
-          {sectors[w.sector].title}
+          {w.sectorTitle}
           {w.year !== "—" && ` / ${w.year}`}
           {w.status && ` / ${w.status}`}
         </p>
         <h1 className="t-display mt-5 !text-[clamp(40px,7.5vw,120px)]">{w.title}</h1>
         {w.sample && <p className="mt-5 text-muted">Dự án mẫu. Studio sẽ thay bằng dự án thật cùng ảnh, video và credits.</p>}
 
-        <Shot tone={w.tone} sample={w.sample} className="mt-12 aspect-video rounded-[var(--r-frame)]">
-          <span className="absolute bottom-4 left-5 t-label !text-fg/70">Video dự án sẽ đặt tại đây</span>
-        </Shot>
+        {/* Ảnh gốc / video: không áp look chung */}
+        {w.video ? (
+          <div className="mt-12 aspect-video overflow-hidden rounded-[var(--r-frame)] bg-black">
+            <iframe src={w.video} title={w.title} className="size-full" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen loading="lazy" />
+          </div>
+        ) : (
+          <Shot tone={w.tone} sample={w.sample} src={w.gallery[0] ?? w.cover} className="mt-12 aspect-video rounded-[var(--r-frame)]">
+            {!w.gallery[0] && !w.cover && <span className="absolute bottom-4 left-5 t-label !text-fg/70">Video dự án sẽ đặt tại đây</span>}
+          </Shot>
+        )}
 
         <div className="mt-16 grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
           <dl className="grid content-start gap-6 text-[15px]">
@@ -52,16 +57,18 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
             </div>
             <div>
               <dt className="t-label">Lĩnh vực</dt>
-              <dd className="mt-1.5">{sectors[w.sector].title}</dd>
+              <dd className="mt-1.5">{w.sectorTitle}</dd>
             </div>
-            <div>
-              <dt className="t-label">Credits</dt>
-              <dd className="mt-1.5 grid gap-1">
-                {w.role.map((r) => (
-                  <span key={r}>{r}</span>
-                ))}
-              </dd>
-            </div>
+            {w.credits.length > 0 && (
+              <div>
+                <dt className="t-label">Credits</dt>
+                <dd className="mt-1.5 grid gap-1">
+                  {w.credits.map((r) => (
+                    <span key={r}>{r}</span>
+                  ))}
+                </dd>
+              </div>
+            )}
           </dl>
           <div>
             <p className="t-label">Brief & cách làm</p>
@@ -70,8 +77,8 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
         </div>
 
         <div className="mt-16 grid gap-3 sm:grid-cols-3">
-          {[w.tone, w.tone, w.tone].map((t, k) => (
-            <Shot key={k} tone={t} sample={w.sample} className="aspect-[4/5] rounded-[var(--r-card)]" />
+          {(w.gallery.length ? w.gallery.slice(w.video ? 0 : 1) : [undefined, undefined, undefined]).map((src, k) => (
+            <Shot key={k} tone={w.tone} sample={w.sample} src={src} className="aspect-[4/5] rounded-[var(--r-card)]" />
           ))}
         </div>
       </article>

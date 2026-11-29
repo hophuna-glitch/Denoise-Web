@@ -3,7 +3,11 @@ import { nav } from "@/content/site";
 import { Pill } from "./Pill";
 import { Wordmark } from "./Mark";
 
-export function Nav() {
+// Menu chỉ hiện link tới các khu đang bật trong admin (Thiết kế > Các khu).
+export function Nav({ city = "Hải Phòng", sections }: { city?: string; sections?: string[] }) {
+  // Theo đúng thứ tự các khu trong admin
+  const id = (href: string) => href.replace("/#", "");
+  const links = sections ? sections.map((sec) => nav.find((n) => id(n.href) === sec)).filter((n): n is (typeof nav)[number] => Boolean(n)) : nav;
   return (
     <header className="relative z-20 p-4 sm:p-6">
       <div className="flex items-center justify-between gap-4">
@@ -12,7 +16,7 @@ export function Nav() {
             <Wordmark />
           </Link>
           <nav className="hidden gap-7 text-sm md:flex" aria-label="Chính">
-            {nav.map((n) => (
+            {links.map((n) => (
               <Link key={n.href} href={n.href} className="text-fg/85 transition-colors duration-[240ms] hover:text-fg">
                 {n.label}
               </Link>
@@ -20,13 +24,13 @@ export function Nav() {
           </nav>
         </div>
         <div className="hidden text-sm leading-tight text-fg/85 lg:block">
-          <p>Hải Phòng</p>
+          <p>{city}</p>
           <p className="text-fg/60">Studio · Set · On location</p>
         </div>
         <Pill href="/#contact">Nhận báo giá</Pill>
       </div>
       <nav className="mt-4 flex gap-6 text-sm md:hidden" aria-label="Chính (di động)">
-        {nav.map((n) => (
+        {links.map((n) => (
           <Link key={n.href} href={n.href} className="text-fg/85">
             {n.label}
           </Link>

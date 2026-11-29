@@ -4,9 +4,7 @@ import { useEffect, useRef } from "react";
 
 // Hạt "dòng nước": các chấm tròn (sáng/tối, cỡ khác nhau) trôi theo trường dòng chảy đổi dần theo không gian và thời gian.
 // WebGL vẽ trên GPU; nếu máy không hỗ trợ, lớp CSS dự phòng (chấm tròn trôi đều một hướng) vẫn hiển thị.
-const AMP = 0.75; // độ đậm lúc đầu (studio chọn 75%); tan dần khi cuộn qua hero
-const SPEED = 4; // tốc độ dòng chảy (studio chọn 400%)
-const SIZE = 0.65; // cỡ hạt (studio chọn 65%; nhỏ hơn = hạt mịn hơn)
+// Mặc định = thông số studio đã chọn; admin (Thiết kế > Hạt ở hero) ghi đè qua props.
 
 const VERT = "attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }";
 const FRAG = `
@@ -54,7 +52,17 @@ void main(){
   gl_FragColor = vec4(vec3(clamp(.5 + n*.5, 0., 1.)), 1.);
 }`;
 
-export function HeroGrain() {
+export function HeroGrain({
+  mode = "water",
+  amount: AMP = 0.75,
+  speed: SPEED = 4,
+  size: SIZE = 0.65,
+}: {
+  mode?: "water" | "drift" | "off";
+  amount?: number;
+  speed?: number;
+  size?: number;
+}) {
   const host = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
 
@@ -72,7 +80,8 @@ export function HeroGrain() {
     window.addEventListener("scroll", fade, { passive: true });
 
     let stop = () => {};
-    const gl = cv.getContext("webgl", { alpha: false, antialias: false, powerPreference: "low-power" });
+    // "Trôi đều": bỏ qua WebGL, dùng 2 lớp CSS dự phòng
+    const gl = mode !== "water" ? null : cv.getContext("webgl", { alpha: false, antialias: false, powerPreference: "low-power" });
     const compile = (type: number, src: string) => {
       if (!gl) return null;
       const o = gl.createShader(type)!;
@@ -158,8 +167,9 @@ export function HeroGrain() {
       window.removeEventListener("scroll", fade);
       stop();
     };
-  }, []);
+  }, [mode, AMP, SPEED, SIZE]);
 
+  if (mode === "off") return null;
   return (
     <div ref={host} className="hero-grain" aria-hidden>
       <canvas ref={canvas} className="grain-gl" />

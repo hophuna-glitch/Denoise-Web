@@ -1,23 +1,20 @@
 import Link from "next/link";
 import { Shot } from "./Shot";
 import { Arrow } from "./Mark";
-import { sectors, works } from "@/content/site";
+import type { WorkView } from "@/lib/cms";
 
 // Mosaic không đều ngay từ mobile: 2 cột (4 cột ở desktop), ô dọc/ngang/vuông đan xen; grid-flow-dense lấp ô trống.
 const span = { tall: "row-span-2", wide: "col-span-2", square: "" } as const;
 
-export function WorksGrid() {
+export function WorksGrid({ works }: { works: WorkView[] }) {
   return (
     <div className="mt-12 grid auto-rows-[150px] grid-flow-dense grid-cols-2 gap-3 sm:mt-14 sm:auto-rows-[220px] sm:gap-4 lg:auto-rows-[260px] lg:grid-cols-4">
       {works.map((w) => (
-        <Link
-          key={w.slug}
-          href={`/du-an/${w.slug}`}
-          className={`group relative overflow-hidden rounded-[18px] ${span[w.shape]}`}
-        >
+        <Link key={w.slug} href={`/du-an/${w.slug}`} className={`group relative overflow-hidden rounded-[18px] ${span[w.shape]}`}>
           <Shot
             tone={w.tone}
             sample={w.sample}
+            src={w.cover}
             look
             className="absolute inset-0 transition-transform duration-[600ms] [transition-timing-function:var(--ease-out)] group-hover:scale-[1.03]"
           />
@@ -25,7 +22,7 @@ export function WorksGrid() {
           <div className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-4 sm:inset-x-4 sm:bottom-4">
             <div>
               <p className="text-[10px] leading-tight tracking-[0.02em] text-fg/60 sm:text-[12px] sm:tracking-[0.04em]">
-                {sectors[w.sector].short}
+                {w.sectorShort}
                 {w.year !== "—" && ` / ${w.year}`}
                 {w.status && <span className="hidden sm:inline">{` / ${w.status}`}</span>}
               </p>
