@@ -4,7 +4,8 @@ import { useEffect, useRef } from "react";
 
 // Hạt "dòng nước": các chấm tròn (sáng/tối, cỡ khác nhau) trôi theo trường dòng chảy đổi dần theo không gian và thời gian.
 // WebGL vẽ trên GPU; nếu máy không hỗ trợ, lớp CSS dự phòng (chấm tròn trôi đều một hướng) vẫn hiển thị.
-const AMP = 0.3; // độ đậm lúc đầu; tan dần khi cuộn qua hero
+const AMP = 0.8; // độ đậm lúc đầu (studio chọn 80%); tan dần khi cuộn qua hero
+const SPEED = 2.5; // tốc độ dòng chảy (studio chọn 250%)
 
 const VERT = "attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }";
 const FRAG = `
@@ -37,7 +38,7 @@ vec2 flowAt(vec2 q, float t){
 void main(){
   vec2 uv = gl_FragCoord.xy / u_res.y;
   float t = u_time;
-  float freq = 70. * u_size;
+  float freq = 140. / u_size;   // u_size lớn = hạt to; 1.0 = cỡ hạt studio đã chọn
   vec2 b = uv * freq;
   // mỗi khối 5x5 ô trôi nguyên khối theo dòng tại tâm khối -> chấm không bị kéo méo
   vec2 uvq = (floor(b / 5.) * 5. + 2.5) / freq;
@@ -115,7 +116,7 @@ export function HeroGrain() {
             last = 0;
             return;
           }
-          if (last) tAcc += Math.min(0.1, (ts - last) / 1000);
+          if (last) tAcc += Math.min(0.1, (ts - last) / 1000) * SPEED;
           last = ts;
           draw();
           if (!reduced) raf = requestAnimationFrame(loop);

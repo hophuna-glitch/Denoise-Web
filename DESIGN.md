@@ -92,5 +92,10 @@ Giữ cùng ngôn ngữ so le của desktop, không xếp 1 cột thẳng hàng:
 
 ## Màu nhấn (đã chốt: bỏ cam)
 
-Mood thương hiệu là đen trắng. Màu nhấn duy nhất ở hero là **champagne** `rgb(184 165 138)` (biến `--glow`), độ đậm .34, chỉ dùng cho quầng sáng góc hero. Phương án đã so: Sage `138 154 134`, Dusty mauve `156 128 136`, Oxblood `122 58 61`.
+Mood thương hiệu là đen trắng. Màu nhấn duy nhất ở hero là **Sage** `rgb(138 154 134)` (biến `--glow`, studio chọn), độ đậm .34, chỉ dùng cho quầng sáng góc hero. Phương án đã so: Champagne `184 165 138`, Dusty mauve `156 128 136`, Oxblood `122 58 61`.
 Các màu rực (cam, đỏ, tím, vàng) chỉ còn ở khối màu thay chỗ cho ảnh; ảnh thật sẽ đi qua look chung.
+
+## Hạt (đã chốt theo thông số studio chọn)
+
+- **Hạt nền hero (dòng nước, WebGL):** độ đậm 80%, tốc độ 250%, cỡ hạt = lưới 140 ô/chiều cao hero (chấm ~1-3px). Nằm dưới chữ.
+- **Hạt in trong slogan:** chấm tròn tối cố định trong nét chữ (`.print-grain`), không chuyển động. Đã thử và bỏ hiệu ứng chữ tan kiểu After Effects (Turbulent Noise + Roughen Edges) vì bản web không đạt độ "rè" như bản gốc.
