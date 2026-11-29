@@ -1,165 +1,180 @@
 import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
 import { Footer } from "@/components/Footer";
+import { Arrow, DotMark, Wordmark } from "@/components/Mark";
 import { Nav } from "@/components/Nav";
 import { Pill } from "@/components/Pill";
 import { Shot } from "@/components/Shot";
 import { WorksGrid } from "@/components/WorksGrid";
-import { SectorCards } from "@/components/SectorCards";
-import { MusicButton } from "@/components/MusicButton";
-import { Arrow } from "@/components/Mark";
-import { clients, process, sectors, site, works } from "@/content/site";
+import { process, sectorCards, sectors, site, works } from "@/content/site";
 
 const latest = works[1];
-const strip = [works[0], works[2], works[3]];
+const [thA, thB, thC] = [works[0], works[2], works[3]];
+const offset = ["lg:mt-24", "", "lg:mt-40", "lg:mt-12"];
 
 export default function Home() {
   return (
     <main className="mx-auto max-w-[1440px] px-3 pt-3 sm:px-5 sm:pt-5">
-      {/* 1-2. NAV + HERO (poster) */}
-      <section className="relative flex min-h-[min(100svh,920px)] flex-col justify-between overflow-hidden rounded-[var(--r-frame)] border border-white/10">
+      {/* HERO */}
+      <section className="relative overflow-hidden rounded-[var(--r-frame)] border border-white/10">
         <Shot tone="steel" className="drift absolute inset-0" />
-        <div
-          className="absolute inset-0"
-          style={{ background: "radial-gradient(45% 60% at 82% 70%, rgba(226,85,58,.45), transparent 70%)" }}
-          aria-hidden
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/80" aria-hidden />
+        <div className="absolute inset-0" style={{ background: "radial-gradient(45% 60% at 82% 70%, rgba(226,85,58,.45), transparent 70%)" }} aria-hidden />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/70" aria-hidden />
         <div className="hero-grain" aria-hidden />
 
-        <Nav overlay />
+        <Nav />
 
-        <div className="relative z-10 px-4 pt-32 sm:px-8 sm:pt-40">
+        <div className="relative z-10 px-4 pt-16 sm:px-8 sm:pt-24 lg:pt-28">
           <h1 className="t-display">
             <span className="block">We do what</span>
-            <span className="block sm:pl-[1.4em]">we do best.</span>
+            <span className="flex flex-wrap items-center gap-x-[0.18em] sm:pl-[1.1em]">
+              we do <DotMark className="inline-block size-[0.7em]" /> best.
+            </span>
           </h1>
         </div>
 
-        <div className="relative z-10 grid gap-8 px-4 pb-6 pt-12 sm:px-8 sm:pb-8 lg:grid-cols-[minmax(0,420px)_1fr] lg:items-end">
+        <div className="relative z-10 grid gap-10 px-4 pb-6 pt-10 sm:px-8 sm:pb-8 sm:pt-14 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <p className="max-w-[26ch] text-lg leading-snug sm:max-w-[32ch]">{site.intro}</p>
+            <p className="max-w-xs text-sm uppercase leading-snug tracking-wide">{site.intro}</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Pill href="/#works">Xem dự án</Pill>
-              <Pill href="/#contact" variant="glass">
-                Gửi brief
+              <Pill href="/#contact" variant="dark">
+                Bắt đầu dự án
+              </Pill>
+              <Pill href="/#works" variant="white">
+                Xem dự án
               </Pill>
             </div>
           </div>
 
-          <div className="flex items-end gap-3 lg:justify-end">
-            <Link href={`/du-an/${latest.slug}`} className="glass press group flex w-full max-w-[300px] flex-col justify-between gap-6 rounded-[var(--r-card)] p-4 sm:min-h-[132px]">
-              <span className="t-label !text-fg/60">Mới nhất / {latest.status}</span>
-              <span>
-                <span className="t-h3 block">{latest.title}</span>
-                <span className="mt-1 block text-sm text-fg/65">{latest.client}</span>
+          <div className="flex items-end gap-3 overflow-x-auto pb-1">
+            <Link href={`/du-an/${latest.slug}`} className="glass press flex w-[260px] shrink-0 overflow-hidden rounded-2xl text-left">
+              <span className="grid w-24 place-items-center bg-black text-fg">
+                <Wordmark className="scale-[0.7]" />
+              </span>
+              <span className="flex flex-1 flex-col justify-between p-3 text-xs">
+                <span className="leading-snug">
+                  Mới nhất
+                  <br />
+                  {latest.title}
+                  <br />
+                  {latest.client}
+                </span>
+                <span className="mt-6 text-fg/50">Hải Phòng</span>
               </span>
             </Link>
-            {strip.map((w) => (
-              <Link
-                key={w.slug}
-                href={`/du-an/${w.slug}`}
-                className="press hidden w-[170px] shrink-0 flex-col gap-2 md:flex"
-                aria-label={`${w.title}, ${sectors[w.sector].short}`}
-              >
-                <Shot tone={w.tone} look className="aspect-[2.39/1] rounded-[12px]" />
-                <span className="t-label !text-fg/60">{sectors[w.sector].short}</span>
-              </Link>
-            ))}
+            <Link href={`/du-an/${thA.slug}`} className="relative h-40 w-32 shrink-0 sm:h-44 sm:w-36" aria-label={thA.title}>
+              <Shot tone={thA.tone} look className="absolute inset-0 rounded-2xl" />
+              <span className="absolute inset-x-3 bottom-3 z-10 text-[11px] leading-tight text-fg/85">Doanh nghiệp · F&amp;B · Sản phẩm · Sự kiện</span>
+            </Link>
+            <Link href={`/du-an/${thB.slug}`} className="hidden size-32 shrink-0 sm:block" aria-label={thB.title}>
+              <Shot tone={thB.tone} look className="size-full rounded-2xl" />
+            </Link>
+            <Link href={`/du-an/${thC.slug}`} className="hidden size-32 shrink-0 md:block" aria-label={thC.title}>
+              <Shot tone={thC.tone} look className="size-full rounded-2xl" />
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* 3. KHÁCH ĐÃ ĐỒNG HÀNH */}
-      <section className="px-2 py-14 sm:px-6" aria-label="Khách đã đồng hành">
-        <p className="t-label">Đã đồng hành cùng</p>
-        <ul className="mt-5 flex flex-wrap gap-x-10 gap-y-3 text-xl text-fg/85 sm:text-2xl" style={{ fontStretch: "110%", fontWeight: 560 }}>
-          {clients.map((c) => (
-            <li key={c}>{c}</li>
-          ))}
-        </ul>
-      </section>
-
-      {/* 4. DỰ ÁN */}
-      <section id="works" className="border-t border-line px-2 pb-24 pt-20 sm:px-6 lg:pb-36 lg:pt-28">
-        <p className="t-label">Dự án chọn lọc</p>
-        <h2 className="t-h2 mt-5">Tác phẩm</h2>
-        <WorksGrid />
-      </section>
-
-      {/* 5. DỊCH VỤ: 4 thẻ so le (bấm để lọc dự án) */}
-      <section id="services" className="border-t border-line px-2 pb-24 pt-20 sm:px-6 lg:pb-36 lg:pt-28">
-        <div className="grid gap-8 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-end lg:gap-12">
-          <div>
-            <p className="t-label">Dịch vụ</p>
-            <h2 className="t-h2 mt-5">
-              Bốn mảng,
-              <span className="flex items-center gap-[0.2em]">
-                <Arrow className="size-[0.8em]" /> một tiêu chuẩn
-              </span>
-            </h2>
-          </div>
-          <p className="max-w-[34ch] text-[clamp(18px,1.8vw,24px)] leading-snug lg:justify-self-end">
+      {/* LĨNH VỰC */}
+      <section id="services" className="px-2 py-24 sm:px-6 lg:py-36">
+        <div className="flex justify-between">
+          <p className="t-label">/ Lĩnh vực</p>
+          <p className="t-label">Director · DOP</p>
+        </div>
+        <div className="mt-10 grid gap-8 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-end lg:gap-12">
+          <h2 className="t-h2">
+            Bốn mảng,
+            <span className="flex items-center gap-[0.2em]">
+              <Arrow className="size-[0.8em] shrink-0" /> một tiêu chuẩn
+            </span>
+          </h2>
+          <p className="max-w-xl text-[clamp(20px,1.9vw,26px)] leading-snug lg:justify-self-end">
             Từ nhà máy đến bàn ăn, từ sản phẩm đến sân khấu, <span className="text-muted">chúng tôi làm hình ảnh để bán được hàng, không chỉ để đẹp.</span>
           </p>
         </div>
 
-        <SectorCards />
-
-        <div className="mt-[72px] flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-line pt-6">
-          <div>
-            <p className="t-label">Music &amp; Culture</p>
-            <p className="mt-2 max-w-[56ch] text-fg/85">{sectors.music.lead}</p>
-          </div>
-          <MusicButton />
+        <div className="mt-16 grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {sectorCards.map((c, i) => {
+            const s = sectors[c.key];
+            return (
+              <article key={c.key} className={`group ${offset[i]}`}>
+                <Shot tone={s.tone} sample look className="aspect-[3/4] rounded-[20px] transition-transform duration-500 [transition-timing-function:var(--ease-out)] group-hover:scale-[0.98]">
+                  <span className="absolute left-4 top-4 z-10 rounded-full border border-white/30 px-3 py-1 text-xs backdrop-blur">{c.kicker}</span>
+                  <p className="absolute inset-x-4 bottom-12 z-10 text-sm leading-snug text-fg/90">{s.lead}</p>
+                </Shot>
+                <h3 className="mt-5 text-2xl font-semibold uppercase leading-none tracking-[-0.02em]" style={{ fontStretch: "112%" }}>
+                  {s.title}
+                </h3>
+                <p className="mt-1.5 text-sm text-muted">{c.en}</p>
+              </article>
+            );
+          })}
         </div>
-        <p className="mt-6 text-sm text-muted">Ngoài ra studio nhận workshop quay dựng bằng điện thoại và thu âm cho doanh nghiệp.</p>
       </section>
 
-      {/* 6. QUY TRÌNH */}
-      <section id="process" className="border-t border-line px-2 pb-24 pt-20 sm:px-6 lg:pb-36 lg:pt-28">
-        <p className="t-label">Quy trình</p>
-        <h2 className="t-h2 mt-5 max-w-[18ch]">Khảo sát trước, quay sau</h2>
-        <ol className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+      {/* DỰ ÁN */}
+      <section id="works" className="border-t border-line px-2 py-24 sm:px-6 lg:py-32">
+        <p className="t-label">/ Dự án chọn lọc</p>
+        <h2 className="t-h2 mt-6">Tác phẩm</h2>
+        <WorksGrid />
+      </section>
+
+      {/* QUY TRÌNH + SỐ LIỆU */}
+      <section id="process" className="border-t border-line px-2 py-24 sm:px-6 lg:py-32">
+        <p className="t-label">/ Quy trình</p>
+        <div className="mt-10 grid gap-px overflow-hidden rounded-[20px] bg-line sm:grid-cols-2 lg:grid-cols-4">
           {process.map((p) => (
-            <li key={p.no} className="relative border-t border-fg/60 pt-6">
-              <span className="absolute -top-[5px] left-0 size-[9px] rounded-full bg-fg" aria-hidden />
-              <p className="t-label">{p.no}</p>
-              <h3 className="t-h3 mt-6">{p.title}</h3>
-              <p className="mt-3 max-w-[34ch] text-[15px] text-muted">{p.text}</p>
-            </li>
+            <div key={p.no} className="bg-bg p-6 lg:p-8">
+              <p className="font-mono text-sm text-muted">{p.no}</p>
+              <h3 className="mt-14 text-[30px] font-semibold uppercase leading-none tracking-[-0.02em]" style={{ fontStretch: "108%" }}>
+                {p.title}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted">{p.text}</p>
+            </div>
           ))}
-        </ol>
+        </div>
+
+        <div className="mt-16 grid grid-cols-3 gap-4 border-t border-line pt-10">
+          {[
+            ["00+", "Dự án đã giao"],
+            ["00+", "Thương hiệu đồng hành"],
+            ["4", "Mảng chuyên sâu"],
+          ].map(([v, l]) => (
+            <div key={l}>
+              <p className="text-[clamp(36px,6vw,72px)] font-semibold uppercase leading-[0.95] tracking-[-0.03em]" style={{ fontStretch: "112%" }}>
+                {v}
+              </p>
+              <p className="mt-2 text-xs text-muted sm:text-sm">{l}</p>
+            </div>
+          ))}
+        </div>
+        <p className="t-label mt-5">Số liệu mẫu: studio cập nhật số thật</p>
       </section>
 
-      {/* 7. LIÊN HỆ */}
-      <section id="contact" className="relative overflow-hidden rounded-[var(--r-frame)] border border-white/10">
+      {/* LIÊN HỆ */}
+      <section id="contact" className="relative mb-3 overflow-hidden rounded-[var(--r-frame)] border border-white/10">
         <Shot tone="dusk" className="drift absolute inset-0" />
-        <div className="absolute inset-0 bg-black/55" aria-hidden />
-        <div className="relative z-10 grid gap-12 p-6 sm:p-10 lg:grid-cols-[1.15fr_1fr] lg:p-14">
-          <div className="flex flex-col justify-between gap-12">
-            <div>
-              <p className="t-label !text-fg/60">Liên hệ</p>
-              <h2 className="t-h2 mt-5">
-                Có brief?
-                <br />
-                Nói chuyện.
-              </h2>
-            </div>
-            <div className="grid gap-5 text-fg/90">
-              <a href={site.phoneHref} className="w-fit text-[clamp(28px,4vw,52px)] font-semibold leading-none tracking-[-0.02em]" style={{ fontStretch: "112%" }}>
+        <div className="absolute inset-0 bg-black/40" aria-hidden />
+        <div className="relative z-10 grid gap-12 p-6 sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:p-14">
+          <div className="min-w-0">
+            <p className="t-label !text-fg/60">/ Liên hệ</p>
+            <h2 className="t-h2 mt-6">
+              Có brief?
+              <br />
+              Nói chuyện.
+            </h2>
+            <div className="mt-10 grid gap-1 text-sm text-fg/80">
+              <a href={site.phoneHref} className="w-fit hover:text-fg">
                 {site.phone}
               </a>
-              <div className="grid gap-1 text-[15px]">
-                <a href={`mailto:${site.email}`} className="w-fit hover:text-fg">
-                  {site.email}
-                </a>
-                <p>{site.address}</p>
-                <a href={site.instagramHref} className="w-fit hover:text-fg">
-                  Instagram @{site.instagram}
-                </a>
-                <p className="text-fg/60">{site.hours}</p>
-              </div>
+              <a href={`mailto:${site.email}`} className="w-fit hover:text-fg">
+                {site.email}
+              </a>
+              <p>{site.address}</p>
+              <a href={site.instagramHref} className="w-fit hover:text-fg">
+                Instagram @{site.instagram}
+              </a>
             </div>
           </div>
           <ContactForm />

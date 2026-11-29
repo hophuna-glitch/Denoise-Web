@@ -19,8 +19,8 @@ export const site = {
 };
 
 export const nav = [
-  { href: "/#works", label: "Dự án" },
   { href: "/#services", label: "Dịch vụ" },
+  { href: "/#works", label: "Dự án" },
   { href: "/#process", label: "Quy trình" },
   { href: "/#contact", label: "Liên hệ" },
 ];
@@ -33,7 +33,7 @@ export const sectors: Record<
     title: "Doanh nghiệp",
     short: "Doanh nghiệp",
     tone: "steel",
-    lead: "Phim giới thiệu, hình ảnh nhà máy, chân dung lãnh đạo, tư liệu dự án.",
+    lead: "Phim giới thiệu, chân dung lãnh đạo, hình ảnh nhà máy và đội ngũ.",
     deliverables: ["Brand film / phim giới thiệu", "Ảnh nhà máy, sản xuất, đội ngũ", "Phóng sự tiến độ dự án"],
     fit: "Nhà sản xuất, bất động sản, đơn vị cần hồ sơ hình ảnh nghiêm túc.",
   },
@@ -41,7 +41,7 @@ export const sectors: Record<
     title: "F&B",
     short: "F&B",
     tone: "amber",
-    lead: "Ảnh menu, video ngắn và food styling cho nhà hàng, cafe, chuỗi đồ uống.",
+    lead: "Food styling, ảnh menu, video ngắn cho nhà hàng, cafe, chuỗi đồ uống.",
     deliverables: ["Ảnh menu, signature dish", "Video ngắn cho Reels, TikTok", "Bộ ảnh khai trương"],
     fit: "Quán mới mở, chuỗi cần đồng bộ hình ảnh, thương hiệu ra món mới.",
   },
@@ -49,7 +49,7 @@ export const sectors: Record<
     title: "Sản phẩm",
     short: "Sản phẩm",
     tone: "sand",
-    lead: "Packshot, key visual và ảnh lifestyle cho sàn thương mại điện tử và quảng cáo.",
+    lead: "Packshot, key visual, ảnh lifestyle cho sàn thương mại điện tử và quảng cáo.",
     deliverables: ["Packshot nền sạch", "Key visual quảng cáo", "Video sản phẩm 15–30 giây"],
     fit: "Thương hiệu bán trên sàn, nhà sản xuất cần catalogue.",
   },
@@ -57,7 +57,7 @@ export const sectors: Record<
     title: "Sự kiện",
     short: "Sự kiện",
     tone: "ember",
-    lead: "Quay, chụp và dựng recap cho roadshow, hội nghị, lễ ra mắt, teambuilding.",
+    lead: "Ghi hình, chụp ảnh, recap film trong ngày cho hội nghị, roadshow, ra mắt.",
     deliverables: ["Recap film trong ngày", "Bộ ảnh sự kiện", "Livestream, highlight cho mạng xã hội"],
     fit: "Doanh nghiệp, câu lạc bộ, đơn vị tổ chức sự kiện.",
   },
@@ -189,10 +189,10 @@ export const works: Work[] = [
 export const clients = ["CLB Mercedes-Benz Vietnam", "Union Marina", "Thiên Phúc Group", "OS Street Jam", "Rollin"];
 
 export const process = [
-  { no: "01", title: "Khảo sát", text: "Đến hiện trường, đo điều kiện ánh sáng và âm thanh, nghe mục tiêu truyền thông của khách." },
+  { no: "01", title: "Khảo sát", text: "Đến hiện trường, đo ánh sáng và âm thanh, nghe mục tiêu truyền thông của khách." },
   { no: "02", title: "Phương án", text: "Kịch bản, shotlist và phương án dự phòng cho từng tình huống có thể phát sinh." },
   { no: "03", title: "Sản xuất", text: "Đạo diễn, DOP, ánh sáng, thu âm sạch tại set. Một đầu mối cho cả ekip." },
-  { no: "04", title: "Hậu kỳ & bàn giao", text: "Dựng, chỉnh màu, retouch, xuất đúng định dạng cho từng kênh." },
+  { no: "04", title: "Hậu kỳ", text: "Dựng, chỉnh màu, retouch, xuất đúng định dạng cho từng kênh." },
 ];
 
 // Thẻ dịch vụ so le ở trang chủ: nhãn kỹ thuật + tên tiếng Anh

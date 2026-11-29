@@ -76,3 +76,10 @@ Công thức (class `.look`, bật bằng `body.look-on`, độ mạnh `--k`, m�
 - Mức đã duyệt: tăng lần 1 theo phản hồi "chưa rõ look". Chỉnh `--k` nếu cần nhẹ hoặc mạnh hơn.
 
 Giới hạn: look làm đồng bộ độ đen, độ bão hòa và hơi ngả tông; không biến ảnh xanh thành ảnh ấm. Khi có back end, làm bản thumbnail đã chỉnh màu tại lúc upload để đồng nhất tuyệt đối và nhẹ hơn.
+
+## Bố cục trang chủ (đã chốt: đúng như bản demo đầu)
+
+Thứ tự: Hero → Lĩnh vực (4 thẻ so le) → Dự án (mosaic) → Quy trình (khung ô) + hàng số liệu → Liên hệ → chân trang.
+- Không có dải khách hàng, chip lọc, danh sách sản phẩm bàn giao dưới thẻ, hay dải Music riêng. Dự án Music nằm trong mosaic.
+- Hàng số liệu giữ nguyên vị trí; số hiện là "00+" kèm nhãn "Số liệu mẫu" cho tới khi có số thật.
+- Chỉ thêm so với bản đầu: tiếng Việt, tiêu đề "We do what we do best.", dữ liệu thật, look chung, hạt chuyển động, trang chi tiết dự án.

@@ -1,6 +1,15 @@
 import Link from "next/link";
 import { Arrow } from "./Mark";
 
+type Variant = "primary" | "glass" | "dark" | "white";
+
+const cls: Record<Variant, string> = {
+  primary: "pill-primary",
+  glass: "pill-glass",
+  dark: "pill-dark",
+  white: "pill-white",
+};
+
 export function Pill({
   href,
   children,
@@ -8,13 +17,12 @@ export function Pill({
 }: {
   href: string;
   children: React.ReactNode;
-  variant?: "primary" | "glass" | "plain";
+  variant?: Variant;
 }) {
-  const cls = `pill press ${variant === "primary" ? "pill-primary" : "pill-glass"} ${variant === "plain" ? "pill-plain" : ""}`;
   return (
-    <Link href={href} className={cls}>
+    <Link href={href} className={`pill press ${cls[variant]}`}>
       {children}
-      {variant !== "plain" && (
+      {variant !== "white" && (
         <span className="pill-dot">
           <Arrow className="size-4" />
         </span>

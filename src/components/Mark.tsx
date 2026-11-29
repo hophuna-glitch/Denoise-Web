@@ -17,3 +17,14 @@ export function Wordmark({ className = "" }: { className?: string }) {
     </span>
   );
 }
+
+// Dấu chấm chuyển cỡ (nhiễu → tín hiệu), đặt giữa dòng tiêu đề hero. Thay bằng mark thật của studio nếu có.
+export function DotMark({ className = "" }: { className?: string }) {
+  const dots = [];
+  for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) dots.push(<circle key={`${x}-${y}`} cx={6 + x * 12} cy={6 + y * 12} r={2 + x * 1.6} />);
+  return (
+    <svg viewBox="0 0 48 48" className={className} fill="currentColor" aria-hidden>
+      {dots}
+    </svg>
+  );
+}

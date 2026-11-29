@@ -1,17 +1,17 @@
 import Link from "next/link";
-import { nav, site } from "@/content/site";
+import { nav } from "@/content/site";
 import { Pill } from "./Pill";
 import { Wordmark } from "./Mark";
 
-export function Nav({ overlay = false }: { overlay?: boolean }) {
+export function Nav() {
   return (
-    <header className={`${overlay ? "absolute inset-x-0 top-0 z-20" : "relative"} px-4 pt-4 sm:px-6 sm:pt-6`}>
+    <header className="relative z-20 p-4 sm:p-6">
       <div className="flex items-center justify-between gap-4">
-        <div className="flex items-center gap-10">
+        <div className="flex min-w-0 items-center gap-8">
           <Link href="/" className="press rounded-full bg-fg px-5 py-2.5 text-bg">
             <Wordmark />
           </Link>
-          <nav className="hidden gap-8 text-sm md:flex" aria-label="Chính">
+          <nav className="hidden gap-7 text-sm md:flex" aria-label="Chính">
             {nav.map((n) => (
               <Link key={n.href} href={n.href} className="text-fg/85 transition-colors duration-[240ms] hover:text-fg">
                 {n.label}
@@ -19,12 +19,11 @@ export function Nav({ overlay = false }: { overlay?: boolean }) {
             ))}
           </nav>
         </div>
-        <div className="flex items-center gap-4">
-          <a href={site.phoneHref} className="hidden text-sm text-fg/85 transition-colors duration-[240ms] hover:text-fg lg:block">
-            {site.phone}
-          </a>
-          <Pill href="/#contact">Gửi brief</Pill>
+        <div className="hidden text-sm leading-tight text-fg/85 lg:block">
+          <p>Hải Phòng</p>
+          <p className="text-fg/60">Studio · Set · On location</p>
         </div>
+        <Pill href="/#contact">Nhận báo giá</Pill>
       </div>
       <nav className="mt-4 flex gap-6 text-sm md:hidden" aria-label="Chính (di động)">
         {nav.map((n) => (

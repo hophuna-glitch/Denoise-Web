@@ -162,8 +162,24 @@ textarea:focus-visible {
   background: var(--fg);
   color: #060606;
 }
-.pill-plain {
-  padding: 0 22px;
+.pill-dark {
+  background: rgba(0, 0, 0, 0.8);
+  color: var(--fg);
+}
+.pill-dark:hover {
+  background: #000;
+}
+.pill-dark > .pill-dot {
+  background: var(--fg);
+  color: #060606;
+}
+.pill-white {
+  padding: 0 24px;
+  background: var(--fg);
+  color: #060606;
+}
+.pill-white:hover {
+  background: #fff;
 }
 
 .chip {
