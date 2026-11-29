@@ -83,3 +83,9 @@ Thứ tự: Hero → Lĩnh vực (4 thẻ so le) → Dự án (mosaic) → Quy t
 - Không có dải khách hàng, chip lọc, danh sách sản phẩm bàn giao dưới thẻ, hay dải Music riêng. Dự án Music nằm trong mosaic.
 - Hàng số liệu giữ nguyên vị trí; số hiện là "00+" kèm nhãn "Số liệu mẫu" cho tới khi có số thật.
 - Chỉ thêm so với bản đầu: tiếng Việt, tiêu đề "We do what we do best.", dữ liệu thật, look chung, hạt chuyển động, trang chi tiết dự án.
+
+### Mobile (đã chốt)
+Giữ cùng ngôn ngữ so le của desktop, không xếp 1 cột thẳng hàng:
+- 4 thẻ lĩnh vực: 2 cột, cột phải lệch xuống ~56px (80px từ 640px).
+- Lưới dự án: 2 cột; khung ngang chiếm 2 cột, khung dọc chiếm 2 hàng, khung vuông 1 ô; `grid-flow-dense` để đan nhau không để trống.
+- Thẻ nhỏ chỉ hiện lĩnh vực / năm; trạng thái, nút mũi tên và nhãn "Mẫu" của thẻ lĩnh vực chỉ hiện từ 640px.

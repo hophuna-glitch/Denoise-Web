@@ -10,7 +10,8 @@ import { process, sectorCards, sectors, site, works } from "@/content/site";
 
 const latest = works[1];
 const [thA, thB, thC] = [works[0], works[2], works[3]];
-const offset = ["lg:mt-24", "", "lg:mt-40", "lg:mt-12"];
+// Thứ tự grid + độ lệch ở desktop (cột bọc dùng lg:contents)
+const order = ["lg:order-1 lg:mt-24", "lg:order-2", "lg:order-3 lg:mt-40", "lg:order-4 lg:mt-12"];
 
 export default function Home() {
   return (
@@ -94,22 +95,31 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="mt-16 grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {sectorCards.map((c, i) => {
-            const s = sectors[c.key];
-            return (
-              <article key={c.key} className={`group ${offset[i]}`}>
-                <Shot tone={s.tone} sample look className="aspect-[3/4] rounded-[20px] transition-transform duration-500 [transition-timing-function:var(--ease-out)] group-hover:scale-[0.98]">
-                  <span className="absolute left-4 top-4 z-10 rounded-full border border-white/30 px-3 py-1 text-xs backdrop-blur">{c.kicker}</span>
-                  <p className="absolute inset-x-4 bottom-12 z-10 text-sm leading-snug text-fg/90">{s.lead}</p>
-                </Shot>
-                <h3 className="mt-5 text-2xl font-semibold uppercase leading-none tracking-[-0.02em]" style={{ fontStretch: "112%" }}>
-                  {s.title}
-                </h3>
-                <p className="mt-1.5 text-sm text-muted">{c.en}</p>
-              </article>
-            );
-          })}
+        {/* Mobile: 2 cột lệch nhau. Desktop: 4 thẻ so le (cột bọc dùng lg:contents, order giữ đúng thứ tự). */}
+        <div className="mt-14 flex items-start gap-3 sm:gap-5 lg:mt-16 lg:grid lg:grid-cols-4">
+          {[
+            [0, 2],
+            [1, 3],
+          ].map((col, ci) => (
+            <div key={ci} className={`flex min-w-0 flex-1 flex-col gap-7 lg:contents ${ci ? "mt-14 sm:mt-20 lg:mt-0" : ""}`}>
+              {col.map((i) => {
+                const c = sectorCards[i];
+                const s = sectors[c.key];
+                return (
+                  <article key={c.key} className={`group ${order[i]}`}>
+                    <Shot tone={s.tone} sample look className="aspect-[3/4] rounded-[20px] transition-transform duration-500 [transition-timing-function:var(--ease-out)] group-hover:scale-[0.98] [&>.sample-tag]:hidden sm:[&>.sample-tag]:block">
+                      <span className="absolute left-2.5 right-auto top-2.5 z-10 max-w-[calc(100%-20px)] rounded-full border border-white/30 px-2.5 py-[3px] text-[11px] leading-snug backdrop-blur sm:left-4 sm:top-4 sm:px-3 sm:py-1 sm:text-xs">{c.kicker}</span>
+                      <p className="absolute inset-x-3 bottom-3 z-10 text-xs leading-snug text-fg/90 sm:inset-x-4 sm:bottom-12 sm:text-sm">{s.lead}</p>
+                    </Shot>
+                    <h3 className="mt-4 text-[clamp(17px,5vw,24px)] font-semibold uppercase leading-none tracking-[-0.02em] sm:mt-5" style={{ fontStretch: "112%" }}>
+                      {s.title}
+                    </h3>
+                    <p className="mt-1.5 text-[13px] text-muted sm:text-sm">{c.en}</p>
+                  </article>
+                );
+              })}
+            </div>
+          ))}
         </div>
       </section>
 

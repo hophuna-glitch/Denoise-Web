@@ -41,7 +41,7 @@ export function Shot({
       {look && <i className="tint" aria-hidden />}
       <div className="grain" aria-hidden />
       {sample && (
-        <span className="absolute right-3 top-3 z-10 rounded-full border border-white/25 bg-black/30 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white/70 backdrop-blur">
+        <span className="sample-tag absolute right-3 top-3 z-10 rounded-full border border-white/25 bg-black/30 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white/70 backdrop-blur">
           Mẫu
         </span>
       )}
