@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
 import { Footer } from "@/components/Footer";
+import { HeroGrain } from "@/components/HeroGrain";
 import { Arrow, DotMark, Wordmark } from "@/components/Mark";
 import { Nav } from "@/components/Nav";
 import { Pill } from "@/components/Pill";
@@ -19,9 +20,9 @@ export default function Home() {
       {/* HERO */}
       <section className="relative overflow-hidden rounded-[var(--r-frame)] border border-white/10">
         <Shot tone="steel" className="drift absolute inset-0" />
-        <div className="absolute inset-0" style={{ background: "radial-gradient(45% 60% at 82% 70%, rgba(226,85,58,.45), transparent 70%)" }} aria-hidden />
+        <div className="absolute inset-0" style={{ background: "radial-gradient(48% 62% at 82% 72%, rgb(var(--glow) / .34), transparent 72%)" }} aria-hidden />
         <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/70" aria-hidden />
-        <div className="hero-grain" aria-hidden />
+        <HeroGrain />
 
         <Nav />
 

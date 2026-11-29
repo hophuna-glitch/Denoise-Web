@@ -89,3 +89,8 @@ Giữ cùng ngôn ngữ so le của desktop, không xếp 1 cột thẳng hàng:
 - 4 thẻ lĩnh vực: 2 cột, cột phải lệch xuống ~56px (80px từ 640px).
 - Lưới dự án: 2 cột; khung ngang chiếm 2 cột, khung dọc chiếm 2 hàng, khung vuông 1 ô; `grid-flow-dense` để đan nhau không để trống.
 - Thẻ nhỏ chỉ hiện lĩnh vực / năm; trạng thái, nút mũi tên và nhãn "Mẫu" của thẻ lĩnh vực chỉ hiện từ 640px.
+
+## Màu nhấn (đã chốt: bỏ cam)
+
+Mood thương hiệu là đen trắng. Màu nhấn duy nhất ở hero là **champagne** `rgb(184 165 138)` (biến `--glow`), độ đậm .34, chỉ dùng cho quầng sáng góc hero. Phương án đã so: Sage `138 154 134`, Dusty mauve `156 128 136`, Oxblood `122 58 61`.
+Các màu rực (cam, đỏ, tím, vàng) chỉ còn ở khối màu thay chỗ cho ảnh; ảnh thật sẽ đi qua look chung.
