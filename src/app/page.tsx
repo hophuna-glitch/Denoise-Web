@@ -5,11 +5,13 @@ import { Nav } from "@/components/Nav";
 import { Pill } from "@/components/Pill";
 import { Shot } from "@/components/Shot";
 import { WorksGrid } from "@/components/WorksGrid";
-import { clients, process, sectors, site, works, type SectorKey } from "@/content/site";
+import { SectorCards } from "@/components/SectorCards";
+import { MusicButton } from "@/components/MusicButton";
+import { Arrow } from "@/components/Mark";
+import { clients, process, sectors, site, works } from "@/content/site";
 
 const latest = works[1];
 const strip = [works[0], works[2], works[3]];
-const order: SectorKey[] = ["corporate", "fnb", "product", "event", "music"];
 
 export default function Home() {
   return (
@@ -85,33 +87,31 @@ export default function Home() {
         <WorksGrid />
       </section>
 
-      {/* 5. DỊCH VỤ */}
+      {/* 5. DỊCH VỤ: 4 thẻ so le (bấm để lọc dự án) */}
       <section id="services" className="border-t border-line px-2 pb-24 pt-20 sm:px-6 lg:pb-36 lg:pt-28">
-        <p className="t-label">Dịch vụ</p>
-        <h2 className="t-h2 mt-5 max-w-[16ch]">Làm gì, bàn giao gì</h2>
-        <div className="mt-14 divide-y divide-line border-y border-line">
-          {order.map((k) => {
-            const s = sectors[k];
-            return (
-              <article key={k} className="grid items-center gap-6 py-8 lg:grid-cols-[1fr_1.3fr_260px] lg:gap-10 lg:py-10">
-                <h3 className="text-[clamp(30px,4vw,56px)] font-semibold uppercase leading-none tracking-[-0.02em]" style={{ fontStretch: "112%" }}>
-                  {s.title}
-                </h3>
-                <div>
-                  <p className="max-w-[48ch] text-fg/85">{s.lead}</p>
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {s.deliverables.map((d) => (
-                      <li key={d} className="rounded-full border border-line px-3 py-1 text-sm text-fg/80">
-                        {d}
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="mt-4 text-sm text-muted">Phù hợp: {s.fit}</p>
-                </div>
-                <Shot tone={s.tone} sample look className="aspect-[2.39/1] rounded-[12px] lg:aspect-[4/3]" />
-              </article>
-            );
-          })}
+        <div className="grid gap-8 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-end lg:gap-12">
+          <div>
+            <p className="t-label">Dịch vụ</p>
+            <h2 className="t-h2 mt-5">
+              Bốn mảng,
+              <span className="flex items-center gap-[0.2em]">
+                <Arrow className="size-[0.8em]" /> một tiêu chuẩn
+              </span>
+            </h2>
+          </div>
+          <p className="max-w-[34ch] text-[clamp(18px,1.8vw,24px)] leading-snug lg:justify-self-end">
+            Từ nhà máy đến bàn ăn, từ sản phẩm đến sân khấu, <span className="text-muted">chúng tôi làm hình ảnh để bán được hàng, không chỉ để đẹp.</span>
+          </p>
+        </div>
+
+        <SectorCards />
+
+        <div className="mt-[72px] flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-line pt-6">
+          <div>
+            <p className="t-label">Music &amp; Culture</p>
+            <p className="mt-2 max-w-[56ch] text-fg/85">{sectors.music.lead}</p>
+          </div>
+          <MusicButton />
         </div>
         <p className="mt-6 text-sm text-muted">Ngoài ra studio nhận workshop quay dựng bằng điện thoại và thu âm cho doanh nghiệp.</p>
       </section>

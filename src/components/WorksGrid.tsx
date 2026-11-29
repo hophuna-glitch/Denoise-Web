@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Shot } from "./Shot";
 import { Arrow } from "./Mark";
 import { sectors, works, type SectorKey } from "@/content/site";
@@ -20,6 +20,11 @@ const span = { tall: "lg:row-span-2", wide: "lg:col-span-2", square: "" } as con
 
 export function WorksGrid() {
   const [active, setActive] = useState<"all" | SectorKey>("all");
+  useEffect(() => {
+    const on = (e: Event) => setActive((e as CustomEvent<"all" | SectorKey>).detail);
+    window.addEventListener("works-filter", on);
+    return () => window.removeEventListener("works-filter", on);
+  }, []);
   const list = works.filter((w) => active === "all" || w.sector === active);
 
   return (

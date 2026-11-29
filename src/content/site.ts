@@ -194,3 +194,11 @@ export const process = [
   { no: "03", title: "Sản xuất", text: "Đạo diễn, DOP, ánh sáng, thu âm sạch tại set. Một đầu mối cho cả ekip." },
   { no: "04", title: "Hậu kỳ & bàn giao", text: "Dựng, chỉnh màu, retouch, xuất đúng định dạng cho từng kênh." },
 ];
+
+// Thẻ dịch vụ so le ở trang chủ: nhãn kỹ thuật + tên tiếng Anh
+export const sectorCards: { key: SectorKey; kicker: string; en: string }[] = [
+  { key: "corporate", kicker: "Brand film · Profile", en: "Corporate" },
+  { key: "fnb", kicker: "Menu · Social content", en: "Food & Beverage" },
+  { key: "product", kicker: "Packshot · E-commerce", en: "Product" },
+  { key: "event", kicker: "Recap · Livestream", en: "Events" },
+];
