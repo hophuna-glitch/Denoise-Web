@@ -1,0 +1,65 @@
+# DESIGN.md — DeNoise Production
+
+Nguồn giá trị duy nhất cho giao diện. Code lấy token từ đây (`src/app/globals.css`), không tự đặt giá trị lẻ.
+
+## Direction
+
+- **Concept:** "Hạt → Sạch". Tên DeNoise = lọc nhiễu. Hero phủ lớp hạt (grain) dày, tan dần khi cuộn xuống; ảnh sắc nét dần. Hạt là chất liệu thương hiệu (banner Facebook của studio cũng là chữ Denoise bằng hạt).
+- **Mượn từ B (cinema editorial):** thumbnail letterbox 2.39:1, tên dự án + credits như phim, ít màu, nhiều khoảng đen.
+- **Mượn từ C (ref agency):** chữ in hoa cỡ rất lớn, nút dạng viên thuốc có mũi tên, thẻ kính mờ, dải thumbnail nổi ở hero.
+- **Target qualities:** điện ảnh, tiết chế, tự tin. **Anti:** không sao đánh giá, không số liệu giả, không gradient tím-xanh, không màu nhấn cố định.
+- **Màu nhấn lấy từ footage**, mỗi lĩnh vực một tông (xem Tones).
+- **Job:** hire (thuê studio). Hành động: gửi brief / gọi. Trang kết thúc ở liên hệ.
+- **Hero posture:** poster (showreel toàn màn hình). Tiêu đề: "We do what we do best." Ngôn ngữ giao diện: tiếng Việt.
+
+## Colors (roles)
+
+| Role | Token | Value |
+|---|---|---|
+| Nền | `--bg` | `#060606` |
+| Nền nổi | `--surface` | `#0f0f0f` |
+| Chữ | `--fg` | `#f1eee8` |
+| Chữ phụ | `--muted` | `#8f8b84` (≥4.5:1 trên `--bg`) |
+| Đường kẻ | `--line` | `rgba(241,238,232,.12)` |
+| Kính | `--glass` | `rgba(18,18,18,.55)` + blur 18px |
+
+### Tones (chỉ cho placeholder ảnh và nhãn lĩnh vực)
+
+`steel` (doanh nghiệp, Union Marina) · `ember` (sự kiện, Mercedes roadshow) · `dusk` (Music/MV) · `amber` (F&B) · `sand` (sản phẩm) · `moss` (street/văn hóa)
+
+## Typography
+
+- Một họ chữ: **Archivo Variable** (trục `wght` + `wdth`), chọn vì độ rộng của wordmark Denoise. Có subset tiếng Việt.
+- `display`: wght 700, wdth 118, in hoa, leading 0.92, tracking -0.03em, `clamp(44px, 9.2vw, 148px)`
+- `h2`: wght 650, wdth 112, in hoa, leading 0.95, `clamp(34px, 5.4vw, 84px)`
+- `h3`: wght 600, wdth 105, `clamp(20px, 2vw, 28px)`
+- `body`: wght 400, wdth 100, 17px / 1.55
+- `small`: 13px; `label`: mono 11px, in hoa, tracking 0.14em
+
+## Spacing / radii
+
+- Thang: 4, 8, 12, 16, 24, 32, 48, 64, 96, 144 (px). Gutter trang: 12 (mobile) → 20 → 24.
+- Section gap dọc: 96 → 144 → 176; khoảng trên tiêu đề ≥ 2× khoảng dưới.
+- Radii: `--r-frame` 22 (khung hero, contact), `--r-card` 16 (thumb, thẻ), `--r-pill` 999 (nút, tag).
+- Container: `max-width 1440`.
+
+## Components
+
+- **Pill button:** viên thuốc + vòng tròn mũi tên bên phải. Chính = nền `--fg` chữ đen; phụ = nền kính. Cao 48.
+- **Thumb letterbox:** `aspect-ratio 2.39/1`, radius `--r-card`. Ảnh dọc/vuông chỉ dùng ở mosaic.
+- **Project meta:** mono label (lĩnh vực · năm) + tên + khách.
+- **Filter chip:** viên thuốc, trạng thái chọn dùng nền `--fg` (có chữ + nền, không chỉ màu).
+- **Nhãn "Mẫu":** chip viền mảnh ở góc ảnh cho mọi nội dung chưa thật.
+
+## Motion
+
+- Tokens: `--dur-press` 90ms, `--dur-ui` 240ms, `--dur-slow` 600ms; `--ease-out: cubic-bezier(.22,1,.36,1)`.
+- Mọi điều khiển: nhấn co 0.97 ≤90ms, thả bật lại; hover/focus chuyển 240ms; không `transition: all`.
+- Chữ ký: grain hero tan theo cuộn (CSS scroll-driven; fallback tĩnh). Ảnh dự án phóng nhẹ khi hover.
+- Không chuyển động khi đứng yên. `prefers-reduced-motion`: bỏ drift/grain-tan, giữ phản hồi nhấn.
+
+## Nội dung và ngôn ngữ
+
+- Tiếng Việt. Thuật ngữ nghề (showreel, brief, DOP) giữ nguyên.
+- Dữ liệu thật dùng: tên/điện thoại/email/địa chỉ/Instagram của studio và 4 dự án đăng trên Facebook. Mọi thứ khác là **mẫu**, phải có nhãn.
+- Không đưa số liệu "N dự án / N thương hiệu" khi chưa có số thật. Không dùng logo Mercedes-Benz, chỉ ghi chữ "CLB Mercedes-Benz Vietnam".
