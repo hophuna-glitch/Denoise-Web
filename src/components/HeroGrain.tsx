@@ -7,12 +7,12 @@ import { startGrainTray } from "./grainTray";
 // "drift" = 2 lớp chấm trôi đều (CSS). "off" = tắt. Thông số chỉnh trong admin: Thiết kế > Hạt ở hero.
 export function HeroGrain({
   mode = "water",
-  amount = 0.75,
+  amount = 1.5,
   speed = 4,
   size = 0.5,
 }: {
   mode?: "water" | "drift" | "off";
-  amount?: number; // độ dày hạt (0.1–1)
+  amount?: number; // độ dày hạt (0.25–3)
   speed?: number;
   size?: number; // 1 = 100%, 2 = 200%
 }) {

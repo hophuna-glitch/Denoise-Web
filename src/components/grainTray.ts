@@ -4,7 +4,7 @@
 
 export type TrayOptions = {
   size?: number; // 1 = cỡ gốc; 2 = 200%
-  density?: number; // 0..1, độ dày hạt
+  density?: number; // độ dày hạt: 1 = 100%, tối đa 3 = 300%
   speed?: number; // hệ số tốc độ
 };
 
@@ -12,14 +12,14 @@ export function startGrainTray(host: HTMLElement, canvas: HTMLCanvasElement, opt
   const ctx = canvas.getContext("2d");
   if (!ctx) return null;
   const size = opts.size ?? 2;
-  const density = Math.max(0.1, Math.min(1, opts.density ?? 0.75));
+  const density = Math.max(0.1, Math.min(3, opts.density ?? 1.5));
   const speed = opts.speed ?? 1;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const RADIUS = 0.9 * size; // bán kính hạt (px CSS), cố định
   // Đã chỉnh: nghiêng hết cỡ thì hạt dồn thành vũng ~1/4 khay ở góc, như nước thật
   const AREA = 260; // px² cho mỗi hạt ở độ dày 100% (nhỏ hơn = nhiều hạt hơn)
-  const R = 28 * Math.sqrt(AREA / 520); // tầm đẩy, co theo mật độ để vũng khi nghiêng giữ tỉ lệ
+  const R = 28 * Math.sqrt(AREA / (520 * (density / 0.75))); // tầm đẩy co theo mật độ: vũng khi nghiêng giữ tỉ lệ, máy vẫn nhẹ
   const K = 3200; // lực đẩy
   const G = 260 * Math.min(2, speed / 2 + 0.5); // lực nghiêng tối đa
 
