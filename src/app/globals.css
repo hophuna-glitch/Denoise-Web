@@ -253,6 +253,41 @@ textarea:focus-visible {
   animation: drift 18s ease-in-out infinite alternate;
 }
 
+/* ---------- LOOK CHUNG cho thumbnail (ảnh gốc giữ nguyên ở trang chi tiết và video) ---------- */
+.shot > img.cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  transition: filter 400ms var(--ease-out);
+}
+.shot > .tint {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: soft-light;
+  background: linear-gradient(180deg, #5b86a3 0%, #b9805a 100%);
+  transition: opacity 400ms var(--ease-out);
+}
+.shot.look::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: lighten;
+  background: linear-gradient(180deg, #14202a 0%, #1f1814 100%);
+  transition: opacity 400ms var(--ease-out);
+}
+.look-on .shot.look::before { opacity: 0.9; }
+.look-on .shot.look > .tint { opacity: 0.42; }
+.look-on .shot.look > img.cover { filter: contrast(1.06) saturate(0.86) brightness(0.97); }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .drift { animation: none; }

@@ -60,7 +60,7 @@ export default function Home() {
                 className="press hidden w-[170px] shrink-0 flex-col gap-2 md:flex"
                 aria-label={`${w.title}, ${sectors[w.sector].short}`}
               >
-                <Shot tone={w.tone} className="aspect-[2.39/1] rounded-[12px]" />
+                <Shot tone={w.tone} look className="aspect-[2.39/1] rounded-[12px]" />
                 <span className="t-label !text-fg/60">{sectors[w.sector].short}</span>
               </Link>
             ))}
@@ -108,7 +108,7 @@ export default function Home() {
                   </ul>
                   <p className="mt-4 text-sm text-muted">Phù hợp: {s.fit}</p>
                 </div>
-                <Shot tone={s.tone} sample className="aspect-[2.39/1] rounded-[12px] lg:aspect-[4/3]" />
+                <Shot tone={s.tone} sample look className="aspect-[2.39/1] rounded-[12px] lg:aspect-[4/3]" />
               </article>
             );
           })}

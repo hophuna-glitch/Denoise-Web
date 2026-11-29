@@ -42,6 +42,7 @@ export function WorksGrid() {
             <Shot
               tone={w.tone}
               sample={w.sample}
+              look
               className="absolute inset-0 transition-transform duration-[600ms] [transition-timing-function:var(--ease-out)] group-hover:scale-[1.03]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />

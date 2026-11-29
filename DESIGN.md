@@ -63,3 +63,15 @@ Nguồn giá trị duy nhất cho giao diện. Code lấy token từ đây (`src
 - Tiếng Việt. Thuật ngữ nghề (showreel, brief, DOP) giữ nguyên.
 - Dữ liệu thật dùng: tên/điện thoại/email/địa chỉ/Instagram của studio và 4 dự án đăng trên Facebook. Mọi thứ khác là **mẫu**, phải có nhãn.
 - Không đưa số liệu "N dự án / N thương hiệu" khi chưa có số thật. Không dùng logo Mercedes-Benz, chỉ ghi chữ "CLB Mercedes-Benz Vietnam".
+
+## Look chung (đã chốt)
+
+Một look thống nhất cho **mọi thumbnail** (lưới dự án, dải thumbnail hero, ảnh dịch vụ). **Ảnh gốc giữ nguyên** ở trang chi tiết dự án, video và ảnh bìa trong file lưu trữ; look chỉ là lớp hiển thị, không ghi đè file.
+
+Công thức (class `.look`, bật bằng `body.look-on`):
+- Ảnh: `contrast(1.06) saturate(.86) brightness(.97)`
+- Nâng đen: lớp `lighten` dốc từ `#14202a` (trên, lạnh) tới `#1f1814` (dưới, ấm), độ đậm .9
+- Tông màu: lớp `soft-light` dốc từ `#5b86a3` (bóng lạnh) tới `#b9805a` (sáng ấm), độ đậm .42
+- Hạt: dùng chung lớp grain của thương hiệu
+
+Giới hạn: look làm đồng bộ độ đen, độ bão hòa và hơi ngả tông; không biến ảnh xanh thành ảnh ấm. Khi có back end, làm bản thumbnail đã chỉnh màu tại lúc upload để đồng nhất tuyệt đối và nhẹ hơn.

@@ -19,17 +19,26 @@ const tones: Record<Tone, string> = {
 export function Shot({
   tone,
   sample = false,
+  look = false,
+  src,
   className = "",
   children,
 }: {
   tone: Tone;
   sample?: boolean;
+  /** Áp look chung của studio (chỉ dùng cho thumbnail, không dùng ở trang chi tiết/video). */
+  look?: boolean;
+  /** Ảnh thật. Khi chưa có, hiển thị khối màu thay chỗ. */
+  src?: string;
   className?: string;
   children?: React.ReactNode;
 }) {
   const positioned = /\babsolute\b/.test(className) ? "" : "relative";
   return (
-    <div className={`shot overflow-hidden ${positioned} ${className}`} style={{ background: tones[tone] }}>
+    <div className={`shot overflow-hidden ${look ? "look" : ""} ${positioned} ${className}`} style={{ background: tones[tone] }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {src && <img className="cover" src={src} alt="" />}
+      {look && <i className="tint" aria-hidden />}
       <div className="grain" aria-hidden />
       {sample && (
         <span className="absolute right-3 top-3 z-10 rounded-full border border-white/25 bg-black/30 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white/70 backdrop-blur">
