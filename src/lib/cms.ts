@@ -105,7 +105,7 @@ export const getCms = cache(async () => {
   return {
     content,
     design: {
-      font: design.font || "geist",
+      font: design.font || "archivo",
       accent: ACCENTS[design.accent || "sage"],
       grain: {
         mode: design.grain?.mode || "water",
