@@ -68,10 +68,11 @@ Nguồn giá trị duy nhất cho giao diện. Code lấy token từ đây (`src
 
 Một look thống nhất cho **mọi thumbnail** (lưới dự án, dải thumbnail hero, ảnh dịch vụ). **Ảnh gốc giữ nguyên** ở trang chi tiết dự án, video và ảnh bìa trong file lưu trữ; look chỉ là lớp hiển thị, không ghi đè file.
 
-Công thức (class `.look`, bật bằng `body.look-on`):
-- Ảnh: `contrast(1.06) saturate(.86) brightness(.97)`
-- Nâng đen: lớp `lighten` dốc từ `#14202a` (trên, lạnh) tới `#1f1814` (dưới, ấm), độ đậm .9
-- Tông màu: lớp `soft-light` dốc từ `#5b86a3` (bóng lạnh) tới `#b9805a` (sáng ấm), độ đậm .42
+Công thức (class `.look`, bật bằng `body.look-on`, độ mạnh `--k`, mặc định 1, tối đa 1.5):
+- Ảnh: `contrast(1.16) saturate(.66) brightness(.93)`
+- Nâng đen (matte): lớp `lighten` dốc từ `#1b2c3a` (trên, lạnh) tới `#2c1f17` (dưới, ấm), độ đậm .95
+- Tông màu: lớp `soft-light` dốc từ `#2f78b0` (bóng lạnh) tới `#d98a4e` (sáng ấm), độ đậm .75
 - Hạt: dùng chung lớp grain của thương hiệu
+- Mức đã duyệt: tăng lần 1 theo phản hồi "chưa rõ look". Chỉnh `--k` nếu cần nhẹ hoặc mạnh hơn.
 
 Giới hạn: look làm đồng bộ độ đen, độ bão hòa và hơi ngả tông; không biến ảnh xanh thành ảnh ấm. Khi có back end, làm bản thumbnail đã chỉnh màu tại lúc upload để đồng nhất tuyệt đối và nhẹ hơn.

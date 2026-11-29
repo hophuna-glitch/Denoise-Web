@@ -270,7 +270,7 @@ textarea:focus-visible {
   pointer-events: none;
   opacity: 0;
   mix-blend-mode: soft-light;
-  background: linear-gradient(180deg, #5b86a3 0%, #b9805a 100%);
+  background: linear-gradient(180deg, #2f78b0 0%, #d98a4e 100%);
   transition: opacity 400ms var(--ease-out);
 }
 .shot.look::before {
@@ -281,12 +281,13 @@ textarea:focus-visible {
   pointer-events: none;
   opacity: 0;
   mix-blend-mode: lighten;
-  background: linear-gradient(180deg, #14202a 0%, #1f1814 100%);
+  background: linear-gradient(180deg, #1b2c3a 0%, #2c1f17 100%);
   transition: opacity 400ms var(--ease-out);
 }
-.look-on .shot.look::before { opacity: 0.9; }
-.look-on .shot.look > .tint { opacity: 0.42; }
-.look-on .shot.look > img.cover { filter: contrast(1.06) saturate(0.86) brightness(0.97); }
+/* --k: độ mạnh của look. 1 = mặc định, 0 = tắt, tối đa 1.5 */
+.look-on .shot.look::before { opacity: min(1, calc(0.95 * var(--k, 1))); }
+.look-on .shot.look > .tint { opacity: min(1, calc(0.75 * var(--k, 1))); }
+.look-on .shot.look > img.cover { filter: contrast(calc(1 + 0.16 * var(--k, 1))) saturate(calc(1 - 0.34 * var(--k, 1))) brightness(calc(1 - 0.07 * var(--k, 1))); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
