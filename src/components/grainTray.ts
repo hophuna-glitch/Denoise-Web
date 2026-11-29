@@ -18,7 +18,8 @@ export function startGrainTray(host: HTMLElement, canvas: HTMLCanvasElement, opt
 
   const RADIUS = 0.9 * size; // bán kính hạt (px CSS), cố định
   // Đã chỉnh: nghiêng hết cỡ thì hạt dồn thành vũng ~1/4 khay ở góc, như nước thật
-  const R = 28; // tầm đẩy nhau giữa các hạt
+  const AREA = 260; // px² cho mỗi hạt ở độ dày 100% (nhỏ hơn = nhiều hạt hơn)
+  const R = 28 * Math.sqrt(AREA / 520); // tầm đẩy, co theo mật độ để vũng khi nghiêng giữ tỉ lệ
   const K = 3200; // lực đẩy
   const G = 260 * Math.min(2, speed / 2 + 0.5); // lực nghiêng tối đa
 
@@ -29,7 +30,7 @@ export function startGrainTray(host: HTMLElement, canvas: HTMLCanvasElement, opt
   let cols = 0, rows = 0, head = new Int32Array(0), next = new Int32Array(0);
 
   function seed() {
-    N = Math.round(((W * H) / 520) * density);
+    N = Math.round(((W * H) / AREA) * density);
     x = new Float32Array(N); y = new Float32Array(N); vx = new Float32Array(N); vy = new Float32Array(N);
     for (let i = 0; i < N; i++) {
       x[i] = RADIUS + Math.random() * (W - 2 * RADIUS);
@@ -95,6 +96,13 @@ export function startGrainTray(host: HTMLElement, canvas: HTMLCanvasElement, opt
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = "#ffffff";
+    if (RADIUS * dpr < 1.5) {
+      // Hạt nhỏ hơn ~1.5 điểm ảnh: vẽ điểm ảnh trắng bám lưới màn hình, tránh mép mờ thành xám
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      const s = Math.max(1, Math.round(2 * RADIUS * dpr));
+      for (let i = 0; i < N; i++) ctx.fillRect(Math.round(x[i] * dpr - s / 2), Math.round(y[i] * dpr - s / 2), s, s);
+      return;
+    }
     ctx.beginPath();
     for (let i = 0; i < N; i++) { ctx.moveTo(x[i] + RADIUS, y[i]); ctx.arc(x[i], y[i], RADIUS, 0, Math.PI * 2); }
     ctx.fill();

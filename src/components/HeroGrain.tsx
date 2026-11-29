@@ -9,7 +9,7 @@ export function HeroGrain({
   mode = "water",
   amount = 0.75,
   speed = 4,
-  size = 2,
+  size = 0.5,
 }: {
   mode?: "water" | "drift" | "off";
   amount?: number; // độ dày hạt (0.1–1)
