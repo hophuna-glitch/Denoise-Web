@@ -245,8 +245,7 @@ textarea:focus-visible {
   z-index: 2;
   pointer-events: none;
   overflow: hidden;
-  mix-blend-mode: screen; /* chỉ hạt trắng hiện lên */
-  opacity: var(--grain, 0.3);
+  opacity: var(--grain, 1); /* hạt trắng tuyệt đối */
 }
 .hero-grain::before,
 .hero-grain::after {

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
 import { Footer } from "@/components/Footer";
 import { HeroGrain } from "@/components/HeroGrain";

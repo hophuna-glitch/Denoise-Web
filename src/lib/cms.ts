@@ -111,7 +111,7 @@ export const getCms = cache(async () => {
         mode: design.grain?.mode || "water",
         amount: (design.grain?.amount ?? 75) / 100,
         speed: (design.grain?.speed ?? 400) / 100,
-        size: (design.grain?.size ?? 65) / 100,
+        size: (design.grain?.size ?? 200) / 100,
       },
       look: (design.look ?? 100) / 100,
       sections: sections.filter((s) => s.show !== false).map((s) => s.section),

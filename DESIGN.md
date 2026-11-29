@@ -97,7 +97,7 @@ Các màu rực (cam, đỏ, tím, vàng) chỉ còn ở khối màu thay chỗ 
 
 ## Hạt (đã chốt theo thông số studio chọn)
 
-- **Hạt nền hero (dòng nước, WebGL):** độ đậm 75%, tốc độ 400%, cỡ hạt 65% (lưới ~215 ô/chiều cao hero, hạt mịn), màu nhấn Sage. Nằm dưới chữ.
+- **Hạt nền hero (khay nước):** hạt trắng tròn cỡ 200%, cố định, nằm trong khung hero như trong khay nước; nghiêng theo chuột (máy tính) hoặc cảm biến nghiêng / kéo tay (điện thoại) thì dồn về góc, không ra ngoài khung; khay đứng yên thì dàn đều. Độ dày 75%, tốc độ 400%. Nằm dưới chữ.
 - **Slogan: chữ trơn, không hiệu ứng.** Đã thử và bỏ cả hiệu ứng tan kiểu After Effects lẫn hạt in tĩnh.
 
 ## Hero hướng A (đang chờ duyệt, nhánh hero-typo-a)

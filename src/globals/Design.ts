@@ -52,7 +52,7 @@ export const Design: GlobalConfig = {
           label: "Kiểu",
           defaultValue: "water",
           options: [
-            { label: "Dòng nước", value: "water" },
+            { label: "Khay nước (nghiêng theo chuột / điện thoại)", value: "water" },
             { label: "Trôi đều", value: "drift" },
             { label: "Tắt", value: "off" },
           ],
@@ -61,9 +61,9 @@ export const Design: GlobalConfig = {
         {
           type: "row",
           fields: [
-            { name: "amount", type: "number", label: "Độ đậm (%)", defaultValue: 75, min: 10, max: 100, admin: { width: "33%" } },
+            { name: "amount", type: "number", label: "Độ dày hạt (%)", defaultValue: 75, min: 10, max: 100, admin: { width: "33%" } },
             { name: "speed", type: "number", label: "Tốc độ (%)", defaultValue: 400, min: 30, max: 400, admin: { width: "33%" } },
-            { name: "size", type: "number", label: "Cỡ hạt (%)", defaultValue: 65, min: 50, max: 200, admin: { width: "34%" } },
+            { name: "size", type: "number", label: "Cỡ hạt (%)", defaultValue: 200, min: 50, max: 300, admin: { width: "34%" } },
           ],
         },
       ],
