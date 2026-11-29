@@ -109,9 +109,9 @@ export const getCms = cache(async () => {
       accent: ACCENTS[design.accent || "sage"],
       grain: {
         mode: design.grain?.mode || "water",
-        amount: (design.grain?.amount ?? 600) / 100,
+        amount: (design.grain?.amount ?? 800) / 100,
         speed: (design.grain?.speed ?? 400) / 100,
-        size: (design.grain?.size ?? 50) / 100,
+        size: (design.grain?.size ?? 32) / 100,
       },
       look: (design.look ?? 100) / 100,
       sections: sections.filter((s) => s.show !== false).map((s) => s.section),

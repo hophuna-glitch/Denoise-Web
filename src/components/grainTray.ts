@@ -12,7 +12,7 @@ export function startGrainTray(host: HTMLElement, canvas: HTMLCanvasElement, opt
   const ctx = canvas.getContext("2d");
   if (!ctx) return null;
   const size = opts.size ?? 2;
-  const density = Math.max(0.1, Math.min(8, opts.density ?? 6));
+  const density = Math.max(0.1, Math.min(8, opts.density ?? 8));
   const speed = opts.speed ?? 1;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
