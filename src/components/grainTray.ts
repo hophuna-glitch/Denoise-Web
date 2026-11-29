@@ -20,8 +20,11 @@ export function startGrainTray(host: HTMLElement, canvas: HTMLCanvasElement, opt
   // Đã chỉnh: nghiêng hết cỡ thì hạt dồn thành vũng ~1/4 khay ở góc, như nước thật
   const AREA = 260; // px² cho mỗi hạt ở độ dày 100% (nhỏ hơn = nhiều hạt hơn)
   const R = 28 * Math.sqrt(AREA / (520 * (density / 0.75))); // tầm đẩy co theo mật độ: vũng khi nghiêng giữ tỉ lệ, máy vẫn nhẹ
-  const K = 3200; // lực đẩy
-  const G = 260 * Math.min(2, speed / 2 + 0.5); // lực nghiêng tối đa
+  // Hướng A "mặt nước lặng": đẩy mềm, lực nghiêng giảm cùng tỉ lệ (vũng dồn góc giữ cỡ), có độ sánh
+  const K = 1600; // lực đẩy (mềm)
+  const G = 140 * Math.min(2, speed / 2 + 0.5); // lực nghiêng tối đa
+  const VISC = 0.55; // độ sánh: hạt hoà vận tốc với hạt lân cận, trôi thành mảng
+  const VMAX = 160; // trần tốc độ (px/s), tránh hạt bắn loạn
 
   let W = 0, H = 0, dpr = 1, N = 0;
   let x = new Float32Array(0), y = new Float32Array(0), vx = new Float32Array(0), vy = new Float32Array(0);
@@ -55,8 +58,8 @@ export function startGrainTray(host: HTMLElement, canvas: HTMLCanvasElement, opt
   function step(dt: number) {
     t += dt;
     // Không ai tác động: khay lắc rất nhẹ để hạt vẫn chuyển động
-    if (t - lastInput > 2.5) { tx = 0.18 * Math.sin(t * 0.35); ty = 0.12 * Math.cos(t * 0.27); }
-    const ease = 1 - Math.exp(-dt * 3);
+    if (t - lastInput > 2.5) { tx = 0.12 * Math.sin(t * 0.13); ty = 0.08 * Math.cos(t * 0.1); }
+    const ease = 1 - Math.exp(-dt * 1.4); // đổi hướng nghiêng êm
     gx += (tx - gx) * ease; gy += (ty - gy) * ease;
     const ax0 = gx * G, ay0 = gy * G;
 
@@ -65,12 +68,12 @@ export function startGrainTray(host: HTMLElement, canvas: HTMLCanvasElement, opt
       const c = ((y[i] / R) | 0) * cols + ((x[i] / R) | 0);
       next[i] = head[c]; head[c] = i;
     }
-    const damp = Math.exp(-dt * 2.2);
+    const damp = Math.exp(-dt * 4);
     const R2 = R * R;
     // Thành khay "mềm": đẩy hạt ra trước khi chạm viền, để hạt không trượt dọc viền thành đường thẳng
     const M = R * 1.6, KW = K * 1.8, WM = W - M, HM = H - M;
     for (let i = 0; i < N; i++) {
-      let ax = ax0, ay = ay0;
+      let ax = ax0, ay = ay0, sw = 0, svx = 0, svy = 0;
       const cx = (x[i] / R) | 0, cy = (y[i] / R) | 0;
       for (let oy = -1; oy <= 1; oy++) {
         const yy = cy + oy; if (yy < 0 || yy >= rows) continue;
@@ -80,8 +83,9 @@ export function startGrainTray(host: HTMLElement, canvas: HTMLCanvasElement, opt
             if (j === i) continue;
             const dx = x[i] - x[j], dy = y[i] - y[j], d2 = dx * dx + dy * dy;
             if (d2 < R2 && d2 > 1e-6) {
-              const d = Math.sqrt(d2), f = (K * (1 - d / R)) / d;
+              const d = Math.sqrt(d2), w = 1 - d / R, f = (K * w) / d;
               ax += dx * f; ay += dy * f;
+              sw += w; svx += w * vx[j]; svy += w * vy[j];
             }
           }
         }
@@ -89,14 +93,17 @@ export function startGrainTray(host: HTMLElement, canvas: HTMLCanvasElement, opt
       const xi = x[i], yi = y[i];
       if (xi < M) ax += KW * (1 - xi / M); else if (xi > WM) ax -= KW * (1 - (W - xi) / M);
       if (yi < M) ay += KW * (1 - yi / M); else if (yi > HM) ay -= KW * (1 - (H - yi) / M);
-      vx[i] = (vx[i] + ax * dt) * damp;
-      vy[i] = (vy[i] + ay * dt) * damp;
+      let nvx = (vx[i] + ax * dt) * damp, nvy = (vy[i] + ay * dt) * damp;
+      if (sw > 0) { nvx += VISC * (svx / sw - nvx); nvy += VISC * (svy / sw - nvy); }
+      const sp = Math.hypot(nvx, nvy);
+      if (sp > VMAX) { nvx *= VMAX / sp; nvy *= VMAX / sp; }
+      vx[i] = nvx; vy[i] = nvy;
       x[i] += vx[i] * dt; y[i] += vy[i] * dt;
-      // Chạm viền: nảy nhẹ ra kèm lệch ngẫu nhiên nhỏ, không bao giờ ra ngoài
-      if (x[i] < RADIUS) { x[i] = RADIUS; vx[i] = Math.abs(vx[i]) * 0.55 + 8; vy[i] += (Math.random() - 0.5) * 30; }
-      else if (x[i] > W - RADIUS) { x[i] = W - RADIUS; vx[i] = -Math.abs(vx[i]) * 0.55 - 8; vy[i] += (Math.random() - 0.5) * 30; }
-      if (y[i] < RADIUS) { y[i] = RADIUS; vy[i] = Math.abs(vy[i]) * 0.55 + 8; vx[i] += (Math.random() - 0.5) * 30; }
-      else if (y[i] > H - RADIUS) { y[i] = H - RADIUS; vy[i] = -Math.abs(vy[i]) * 0.55 - 8; vx[i] += (Math.random() - 0.5) * 30; }
+      // Chạm viền: nảy nhẹ, êm (không lệch ngẫu nhiên); thành khay mềm ở trên đã giữ hạt khỏi viền
+      if (x[i] < RADIUS) { x[i] = RADIUS; vx[i] = Math.abs(vx[i]) * 0.25; }
+      else if (x[i] > W - RADIUS) { x[i] = W - RADIUS; vx[i] = -Math.abs(vx[i]) * 0.25; }
+      if (y[i] < RADIUS) { y[i] = RADIUS; vy[i] = Math.abs(vy[i]) * 0.25; }
+      else if (y[i] > H - RADIUS) { y[i] = H - RADIUS; vy[i] = -Math.abs(vy[i]) * 0.25; }
     }
   }
 
@@ -195,7 +202,7 @@ export function startGrainTray(host: HTMLElement, canvas: HTMLCanvasElement, opt
       document.removeEventListener("visibilitychange", kick);
     },
     // cho kiểm thử: số hạt, vị trí
-    _debug: () => ({ N, W, H, x, y, RADIUS, tStep, tDraw }),
+    _debug: () => ({ N, W, H, x, y, vx, vy, RADIUS, tStep, tDraw }),
     _tilt: (a: number, b: number) => { tx = a; ty = b; lastInput = t + 1e6; },
   };
 }
