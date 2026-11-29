@@ -27,7 +27,7 @@ export default function Home() {
         <Nav />
 
         <div className="relative z-10 px-4 pt-16 sm:px-8 sm:pt-24 lg:pt-28">
-          <h1 className="t-display print-grain">
+          <h1 className="t-display">
             <span className="block">We do what</span>
             <span className="flex flex-wrap items-center gap-x-[0.18em] sm:pl-[1.1em]">
               we do <DotMark className="inline-block size-[0.7em]" /> best.

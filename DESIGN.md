@@ -97,5 +97,5 @@ Các màu rực (cam, đỏ, tím, vàng) chỉ còn ở khối màu thay chỗ 
 
 ## Hạt (đã chốt theo thông số studio chọn)
 
-- **Hạt nền hero (dòng nước, WebGL):** độ đậm 80%, tốc độ 250%, cỡ hạt = lưới 140 ô/chiều cao hero (chấm ~1-3px). Nằm dưới chữ.
-- **Hạt in trong slogan:** chấm tròn tối cố định trong nét chữ (`.print-grain`), không chuyển động. Đã thử và bỏ hiệu ứng chữ tan kiểu After Effects (Turbulent Noise + Roughen Edges) vì bản web không đạt độ "rè" như bản gốc.
+- **Hạt nền hero (dòng nước, WebGL):** độ đậm 75%, tốc độ 400%, cỡ hạt 65% (lưới ~215 ô/chiều cao hero, hạt mịn), màu nhấn Sage. Nằm dưới chữ.
+- **Slogan: chữ trơn, không hiệu ứng.** Đã thử và bỏ cả hiệu ứng tan kiểu After Effects lẫn hạt in tĩnh.
