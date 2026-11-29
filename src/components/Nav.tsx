@@ -12,7 +12,7 @@ export function Nav({ city = "Hải Phòng", sections, grid = false }: { city?: 
     <header className={`relative z-20 ${grid ? "px-4 py-4 sm:px-8 sm:py-6 lg:px-14" : "p-4 sm:p-6"}`}>
       <div className="flex items-center justify-between gap-4">
         <div className="flex min-w-0 items-center gap-8">
-          <Link href="/" className="press rounded-full bg-fg px-5 py-2.5 text-bg">
+          <Link href="/" className={`press rounded-full px-5 py-2.5 ${grid ? "glass-a text-[#f0f5f7]" : "bg-fg text-bg"}`}>
             <Wordmark />
           </Link>
           <nav className="hidden gap-7 text-sm md:flex" aria-label="Chính">
@@ -27,7 +27,7 @@ export function Nav({ city = "Hải Phòng", sections, grid = false }: { city?: 
           <p>{city}</p>
           <p className="text-fg/60">Studio · Set · On location</p>
         </div>
-        <Pill href="/#contact">Nhận báo giá</Pill>
+        <Pill href="/#contact" variant={grid ? "glassA" : "primary"}>Nhận báo giá</Pill>
       </div>
       <nav className="mt-4 flex gap-6 text-sm md:hidden" aria-label="Chính (di động)">
         {links.map((n) => (

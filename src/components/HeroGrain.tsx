@@ -21,15 +21,14 @@ float fbm(vec2 p){ float a = .5, s = 0.; for(int i = 0; i < 4; i++){ s += a*vn(p
 // Một ô = tối đa một chấm tròn. Lưới cố định, chỉ đổi bán kính (rs) nên chấm luôn tròn.
 float dots(vec2 p, float rMin, float rMax, float rs){
   vec2 i = floor(p), f = fract(p);
-  float has = step(.42, hash(i + 9.3));
+  float has = step(.3, hash(i + 9.3));                       // dày hơn
   vec2 c = vec2(.32 + .36*hash(i), .32 + .36*hash(i + 17.3));
   float h3 = hash(i + 41.7);
   float r = mix(rMin, rMax, h3*h3) * rs;
   float m = 1. - smoothstep(r*.55, r, length(f - c));
-  float pol = hash(i + 7.9) > .5 ? 1. : -1.;
-  return has * m * pol * (.45 + .55*hash(i + 3.1));
+  return has * m * (.35 + .65*hash(i + 3.1));                 // chỉ chấm trắng, sáng khác nhau
 }
-float grain(vec2 p, float rs){ return dots(p, .13, .27, rs) + .55*dots(p*1.9 + 5., .12, .24, rs); }
+float grain(vec2 p, float rs){ return max(dots(p, .1, .2, rs), .6*dots(p*1.9 + 5., .09, .18, rs)); }
 vec2 flowAt(vec2 q, float t){
   vec2 f = (vec2(fbm(q*.38 + vec2(0., t*.05)), fbm(q*.38 + vec2(5.2, 1.3) - vec2(t*.045, 0.))) - .5) * 2.4;
   return f + vec2(.35, -.15);
@@ -49,7 +48,7 @@ void main(){
   float n1 = grain(b - fl*D*ph, rs);
   float n2 = grain(b - fl*D*ph2 + 31.7, rs);
   float n = (n1*w1 + n2*w2) / sqrt(w1*w1 + w2*w2);
-  gl_FragColor = vec4(vec3(clamp(.5 + n*.5, 0., 1.)), 1.);
+  gl_FragColor = vec4(vec3(clamp(n, 0., 1.)), 1.);           // nền đen: trong suốt khi hoà screen
 }`;
 
 export function HeroGrain({

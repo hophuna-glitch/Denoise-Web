@@ -245,7 +245,7 @@ textarea:focus-visible {
   z-index: 2;
   pointer-events: none;
   overflow: hidden;
-  mix-blend-mode: overlay;
+  mix-blend-mode: screen; /* chỉ hạt trắng hiện lên */
   opacity: var(--grain, 0.3);
 }
 .hero-grain::before,
@@ -403,3 +403,13 @@ textarea:focus-visible {
 .pill-ink > .pill-dot { background: #f0f5f7; color: #101820; }
 .pill-frost { padding: 0 24px; background: rgba(240, 245, 247, 0.55); color: #101820; border: 1px solid rgba(16, 24, 32, 0.35); }
 .pill-frost:hover { background: rgba(240, 245, 247, 0.85); }
+/* Kính xanh xám cho logo + nút trong hero A (thay nền trắng) */
+.glass-a, .pill-glass-a {
+  background: rgba(53, 75, 96, 0.42);
+  border: 1px solid rgba(184, 208, 222, 0.28);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.pill-glass-a { color: #f0f5f7; }
+.glass-a:hover, .pill-glass-a:hover { background: rgba(53, 75, 96, 0.62); }
+.pill-glass-a > .pill-dot { background: #b8d0de; color: #101820; }

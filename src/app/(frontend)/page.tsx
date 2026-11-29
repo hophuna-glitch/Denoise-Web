@@ -15,7 +15,7 @@ const order = ["lg:order-1 lg:mt-24", "lg:order-2", "lg:order-3 lg:mt-40", "lg:o
 
 export default async function Home() {
   const cms = await getCms();
-  const { content: c, design, latest } = cms;
+  const { content: c, design } = cms;
   // "We do what" -> "We" | "do" | "what"
   const [w1 = "", w2 = "", ...rest] = (c.headline1 || "").split(/\s+/);
   const w3 = rest.join(" ");
@@ -83,14 +83,6 @@ export default async function Home() {
               {c.ctaSecondary}
             </Pill>
           </div>
-          {latest && (
-            <Link href={`/du-an/${latest.slug}`} className="press order-first text-sm leading-snug text-[var(--mist)] hover:text-[var(--frost)] sm:order-none sm:max-w-[360px] sm:text-right">
-              Mới nhất: {latest.title}
-              <br />
-              {latest.client}
-              {latest.status ? ` · ${latest.status}` : ""}
-            </Link>
-          )}
         </div>
       </section>
 

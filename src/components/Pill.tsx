@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Arrow } from "./Mark";
 
-type Variant = "primary" | "glass" | "dark" | "white" | "ink" | "frost";
+type Variant = "primary" | "glass" | "dark" | "white" | "ink" | "frost" | "glassA";
 
 const cls: Record<Variant, string> = {
   primary: "pill-primary",
@@ -10,6 +10,7 @@ const cls: Record<Variant, string> = {
   white: "pill-white",
   ink: "pill-ink",
   frost: "pill-frost",
+  glassA: "pill-glass-a",
 };
 
 export function Pill({
