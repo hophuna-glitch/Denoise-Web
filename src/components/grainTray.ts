@@ -4,7 +4,7 @@
 
 export type TrayOptions = {
   size?: number; // 1 = cỡ gốc; 2 = 200%
-  density?: number; // độ dày hạt: 1 = 100%, tối đa 3 = 300%
+  density?: number; // độ dày hạt: 1 = 100%, tối đa 8 = 800%
   speed?: number; // hệ số tốc độ
 };
 
@@ -12,7 +12,7 @@ export function startGrainTray(host: HTMLElement, canvas: HTMLCanvasElement, opt
   const ctx = canvas.getContext("2d");
   if (!ctx) return null;
   const size = opts.size ?? 2;
-  const density = Math.max(0.1, Math.min(3, opts.density ?? 1.5));
+  const density = Math.max(0.1, Math.min(8, opts.density ?? 6));
   const speed = opts.speed ?? 1;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -28,6 +28,8 @@ export function startGrainTray(host: HTMLElement, canvas: HTMLCanvasElement, opt
   let gx = 0, gy = 0, tx = 0, ty = 0; // nghiêng hiện tại / nghiêng mục tiêu (-1..1)
   let lastInput = -1e9, raf = 0, last = 0, visible = true, t = 0;
   let cols = 0, rows = 0, head = new Int32Array(0), next = new Int32Array(0);
+  let img: ImageData | null = null, buf = new Uint32Array(0);
+  let tStep = 0, tDraw = 0, frame = 0, pending = 0; // đo thời gian + nhịp mô phỏng
 
   function seed() {
     N = Math.round(((W * H) / AREA) * density);
@@ -65,6 +67,8 @@ export function startGrainTray(host: HTMLElement, canvas: HTMLCanvasElement, opt
     }
     const damp = Math.exp(-dt * 2.2);
     const R2 = R * R;
+    // Thành khay "mềm": đẩy hạt ra trước khi chạm viền, để hạt không trượt dọc viền thành đường thẳng
+    const M = R * 1.6, KW = K * 1.8, WM = W - M, HM = H - M;
     for (let i = 0; i < N; i++) {
       let ax = ax0, ay = ay0;
       const cx = (x[i] / R) | 0, cy = (y[i] / R) | 0;
@@ -82,25 +86,41 @@ export function startGrainTray(host: HTMLElement, canvas: HTMLCanvasElement, opt
           }
         }
       }
+      const xi = x[i], yi = y[i];
+      if (xi < M) ax += KW * (1 - xi / M); else if (xi > WM) ax -= KW * (1 - (W - xi) / M);
+      if (yi < M) ay += KW * (1 - yi / M); else if (yi > HM) ay -= KW * (1 - (H - yi) / M);
       vx[i] = (vx[i] + ax * dt) * damp;
       vy[i] = (vy[i] + ay * dt) * damp;
       x[i] += vx[i] * dt; y[i] += vy[i] * dt;
-      // Thành khay: hạt nảy nhẹ lại, không bao giờ ra ngoài
-      if (x[i] < RADIUS) { x[i] = RADIUS; vx[i] *= -0.3; } else if (x[i] > W - RADIUS) { x[i] = W - RADIUS; vx[i] *= -0.3; }
-      if (y[i] < RADIUS) { y[i] = RADIUS; vy[i] *= -0.3; } else if (y[i] > H - RADIUS) { y[i] = H - RADIUS; vy[i] *= -0.3; }
+      // Chạm viền: nảy nhẹ ra kèm lệch ngẫu nhiên nhỏ, không bao giờ ra ngoài
+      if (x[i] < RADIUS) { x[i] = RADIUS; vx[i] = Math.abs(vx[i]) * 0.55 + 8; vy[i] += (Math.random() - 0.5) * 30; }
+      else if (x[i] > W - RADIUS) { x[i] = W - RADIUS; vx[i] = -Math.abs(vx[i]) * 0.55 - 8; vy[i] += (Math.random() - 0.5) * 30; }
+      if (y[i] < RADIUS) { y[i] = RADIUS; vy[i] = Math.abs(vy[i]) * 0.55 + 8; vx[i] += (Math.random() - 0.5) * 30; }
+      else if (y[i] > H - RADIUS) { y[i] = H - RADIUS; vy[i] = -Math.abs(vy[i]) * 0.55 - 8; vx[i] += (Math.random() - 0.5) * 30; }
     }
   }
 
-  function draw() {
+  function draw(ahead = 0) {
     if (!ctx) return;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = "#ffffff";
     if (RADIUS * dpr < 1.5) {
-      // Hạt nhỏ hơn ~1.5 điểm ảnh: vẽ điểm ảnh trắng bám lưới màn hình, tránh mép mờ thành xám
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      const s = Math.max(1, Math.round(2 * RADIUS * dpr));
-      for (let i = 0; i < N; i++) ctx.fillRect(Math.round(x[i] * dpr - s / 2), Math.round(y[i] * dpr - s / 2), s, s);
+      // Hạt nhỏ hơn ~1.5 điểm ảnh: ghi thẳng điểm ảnh trắng vào bộ đệm (nhanh với hàng chục nghìn hạt,
+      // bám lưới màn hình nên không có mép xám), rồi đẩy lên màn hình một lần.
+      const cw = canvas.width, ch = canvas.height;
+      if (!img || img.width !== cw || img.height !== ch) { img = ctx.createImageData(cw, ch); buf = new Uint32Array(img.data.buffer); }
+      buf.fill(0);
+      const s = Math.max(1, Math.round(2 * RADIUS * dpr)), h = s / 2;
+      for (let i = 0; i < N; i++) {
+        const px = Math.round((x[i] + vx[i] * ahead) * dpr - h), py = Math.round((y[i] + vy[i] * ahead) * dpr - h);
+        for (let yy = 0; yy < s; yy++) {
+          const row = py + yy; if (row < 0 || row >= ch) continue;
+          const o = row * cw;
+          for (let xx = 0; xx < s; xx++) { const col = px + xx; if (col >= 0 && col < cw) buf[o + col] = 0xffffffff; }
+        }
+      }
+      ctx.putImageData(img, 0, 0);
       return;
     }
     ctx.beginPath();
@@ -114,8 +134,24 @@ export function startGrainTray(host: HTMLElement, canvas: HTMLCanvasElement, opt
     const dt = last ? Math.min(1 / 30, (ts - last) / 1000) : 1 / 60;
     last = ts;
     // chia nhỏ bước để va chạm ổn định
-    step(dt / 2); step(dt / 2);
-    draw();
+    // nhiều hạt: 1 bước/khung cho nhẹ; ít hạt: chia 2 bước cho va chạm êm hơn
+    // Máy chậm (bước tính > 8ms): mô phỏng mỗi khung thứ 2, khung xen giữa vẽ theo hướng trôi -> hình vẫn 60 khung/giây
+    frame++;
+    const half = tStep > 8;
+    const t0 = performance.now();
+    let t1 = t0;
+    if (!half || frame % 2 === 0) {
+      const sdt = half ? Math.min(1 / 15, dt + pending) : dt;
+      pending = 0;
+      if (N > 12000) step(sdt); else { step(sdt / 2); step(sdt / 2); }
+      t1 = performance.now();
+      tStep = tStep * 0.9 + (t1 - t0) * 0.1;
+      draw();
+    } else {
+      pending = dt;
+      draw(dt);
+    }
+    tDraw = tDraw * 0.9 + (performance.now() - t1) * 0.1;
     raf = requestAnimationFrame(loop);
   }
   const kick = () => { if (!reduced && !raf && visible && !document.hidden) raf = requestAnimationFrame(loop); };
@@ -159,7 +195,7 @@ export function startGrainTray(host: HTMLElement, canvas: HTMLCanvasElement, opt
       document.removeEventListener("visibilitychange", kick);
     },
     // cho kiểm thử: số hạt, vị trí
-    _debug: () => ({ N, W, H, x, y, RADIUS }),
+    _debug: () => ({ N, W, H, x, y, RADIUS, tStep, tDraw }),
     _tilt: (a: number, b: number) => { tx = a; ty = b; lastInput = t + 1e6; },
   };
 }

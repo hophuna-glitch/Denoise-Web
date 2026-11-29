@@ -97,7 +97,7 @@ Các màu rực (cam, đỏ, tím, vàng) chỉ còn ở khối màu thay chỗ 
 
 ## Hạt (đã chốt theo thông số studio chọn)
 
-- **Hạt nền hero (khay nước):** hạt trắng cỡ 50% (điểm ảnh trắng bám lưới màn hình), số lượng gấp đôi (260 px² mỗi hạt), cố định, nằm trong khung hero như trong khay nước; nghiêng theo chuột (máy tính) hoặc cảm biến nghiêng / kéo tay (điện thoại) thì dồn về góc, không ra ngoài khung; khay đứng yên thì dàn đều. Độ dày 150% (chỉnh 25–300% trong admin; trên ~200% máy yếu có thể còn 30 khung/giây khi hạt dồn góc), tốc độ 400%. Nằm dưới chữ.
+- **Hạt nền hero (khay nước):** hạt trắng cỡ 50% (điểm ảnh trắng bám lưới màn hình), số lượng gấp đôi (260 px² mỗi hạt), cố định, nằm trong khung hero như trong khay nước; nghiêng theo chuột (máy tính) hoặc cảm biến nghiêng / kéo tay (điện thoại) thì dồn về góc, không ra ngoài khung; khay đứng yên thì dàn đều. Độ dày 600% (chỉnh 50–800%; máy chậm tự chuyển mô phỏng nửa nhịp, hình vẫn 60 khung/giây). Thành khay mềm: hạt bị đẩy ra trước khi chạm viền và nảy nhẹ khi chạm, không xếp thành đường thẳng dọc viền, tốc độ 400%. Nằm dưới chữ.
 - **Slogan: chữ trơn, không hiệu ứng.** Đã thử và bỏ cả hiệu ứng tan kiểu After Effects lẫn hạt in tĩnh.
 
 ## Hero hướng A (đang chờ duyệt, nhánh hero-typo-a)

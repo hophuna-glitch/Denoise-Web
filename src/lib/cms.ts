@@ -109,7 +109,7 @@ export const getCms = cache(async () => {
       accent: ACCENTS[design.accent || "sage"],
       grain: {
         mode: design.grain?.mode || "water",
-        amount: (design.grain?.amount ?? 150) / 100,
+        amount: (design.grain?.amount ?? 600) / 100,
         speed: (design.grain?.speed ?? 400) / 100,
         size: (design.grain?.size ?? 50) / 100,
       },
