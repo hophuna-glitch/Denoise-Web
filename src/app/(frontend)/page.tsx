@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
 import { Footer } from "@/components/Footer";
 import { HeroGrain } from "@/components/HeroGrain";
-import { Arrow, DotMark, Wordmark } from "@/components/Mark";
+import { Arrow, DotMark } from "@/components/Mark";
 import { Nav } from "@/components/Nav";
 import { Pill } from "@/components/Pill";
 import { Shot } from "@/components/Shot";
@@ -15,8 +15,10 @@ const order = ["lg:order-1 lg:mt-24", "lg:order-2", "lg:order-3 lg:mt-40", "lg:o
 
 export default async function Home() {
   const cms = await getCms();
-  const { content: c, design, latest, heroThumbs } = cms;
-  const [thA, thB, thC] = heroThumbs;
+  const { content: c, design, latest } = cms;
+  // "We do what" -> "We" | "do" | "what"
+  const [w1 = "", w2 = "", ...rest] = (c.headline1 || "").split(/\s+/);
+  const w3 = rest.join(" ");
 
   const blocks: Record<string, React.ReactNode> = {
     services: <Services key="services" cms={cms} />,
@@ -27,72 +29,68 @@ export default async function Home() {
 
   return (
     <main className="mx-auto max-w-[1440px] px-3 pt-3 sm:px-5 sm:pt-5">
-      {/* HERO */}
-      <section className="relative overflow-hidden rounded-[var(--r-frame)] border border-white/10">
-        <Shot tone="steel" className="drift absolute inset-0" />
-        <div className="absolute inset-0" style={{ background: "radial-gradient(48% 62% at 82% 72%, rgb(var(--glow) / .34), transparent 72%)" }} aria-hidden />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/70" aria-hidden />
+      {/* HERO · hướng A: lưới poster, chữ thường đánh số. Chữ lấy từ admin (Nội dung trang chủ > Hero). */}
+      <section className="hero-a relative flex min-h-[min(100svh,920px)] flex-col overflow-hidden rounded-[var(--r-frame)]">
         <HeroGrain {...design.grain} />
+        <div aria-hidden className="pointer-events-none absolute inset-y-0 left-4 w-px bg-[var(--rule)] sm:left-8 lg:left-14" />
+        <div aria-hidden className="pointer-events-none absolute inset-y-0 right-4 w-px bg-[var(--rule)] sm:right-8 lg:right-14" />
 
-        <Nav city={c.city || undefined} sections={design.sections} />
+        <Nav grid city={c.city || undefined} sections={design.sections} />
 
-        <div className="relative z-10 px-4 pt-16 sm:px-8 sm:pt-24 lg:pt-28">
-          <h1 className="t-display">
-            <span className="block">{c.headline1}</span>
-            <span className="flex flex-wrap items-center gap-x-[0.18em] sm:pl-[1.1em]">
-              {c.headline2a} <DotMark className="inline-block size-[0.7em]" /> {c.headline2b}
+        <h1 aria-label={`${c.headline1} ${c.headline2a} ${c.headline2b}`} className="poster relative z-10 mt-8 px-4 sm:mt-12 sm:px-8 lg:px-14">
+          <div className="row">
+            <span className="w">
+              {w1}
+              <span className="idx">(01)</span>
             </span>
-          </h1>
-        </div>
-
-        <div className="relative z-10 grid gap-10 px-4 pb-6 pt-10 sm:px-8 sm:pb-8 sm:pt-14 lg:grid-cols-[1fr_auto] lg:items-end">
-          <div>
-            <p className="max-w-xs text-sm uppercase leading-snug tracking-wide">{c.intro}</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Pill href="/#contact" variant="dark">
-                {c.ctaPrimary}
-              </Pill>
-              <Pill href="/#works" variant="white">
-                {c.ctaSecondary}
-              </Pill>
-            </div>
+            <span className="w top">
+              <span className="idx">(02)</span>
+              {w2}
+            </span>
           </div>
-
-          <div className="flex items-end gap-3 overflow-x-auto pb-1">
-            {latest && (
-              <Link href={`/du-an/${latest.slug}`} className="glass press flex w-[260px] shrink-0 overflow-hidden rounded-2xl text-left">
-                <span className="grid w-24 place-items-center bg-black text-fg">
-                  <Wordmark className="scale-[0.7]" />
-                </span>
-                <span className="flex flex-1 flex-col justify-between p-3 text-xs">
-                  <span className="leading-snug">
-                    Mới nhất
-                    <br />
-                    {latest.title}
-                    <br />
-                    {latest.client}
-                  </span>
-                  <span className="mt-6 text-fg/50">{c.city}</span>
-                </span>
-              </Link>
-            )}
-            {thA && (
-              <Link href={`/du-an/${thA.slug}`} className="relative h-40 w-32 shrink-0 sm:h-44 sm:w-36" aria-label={thA.title}>
-                <Shot tone={thA.tone} src={thA.cover} look className="absolute inset-0 rounded-2xl" />
-                <span className="absolute inset-x-3 bottom-3 z-10 text-[11px] leading-tight text-fg/85">Doanh nghiệp · F&amp;B · Sản phẩm · Sự kiện</span>
-              </Link>
-            )}
-            {thB && (
-              <Link href={`/du-an/${thB.slug}`} className="hidden size-32 shrink-0 sm:block" aria-label={thB.title}>
-                <Shot tone={thB.tone} src={thB.cover} look className="size-full rounded-2xl" />
-              </Link>
-            )}
-            {thC && (
-              <Link href={`/du-an/${thC.slug}`} className="hidden size-32 shrink-0 md:block" aria-label={thC.title}>
-                <Shot tone={thC.tone} src={thC.cover} look className="size-full rounded-2xl" />
-              </Link>
-            )}
+          <div className="row split">
+            <span className="w">
+              {w3}
+              <span className="idx">(03)</span>
+            </span>
+            <span className="w pre">
+              <span className="idx">(04)</span>
+              {c.headline2a}
+            </span>
           </div>
+          <div className="row">
+            <span className="hidden max-w-[300px] flex-col gap-4 pb-6 text-base font-normal leading-snug tracking-normal text-[var(--frost)] sm:flex">
+              <span>{c.intro}</span>
+              <span className="text-sm text-[var(--mist)]">Director · DOP · 2026</span>
+            </span>
+            <span className="ml-auto inline-flex items-end gap-[0.1em]">
+              <DotMark className="mb-[0.1em] size-[0.33em] text-[var(--frost)]" />
+              <span className="w top">
+                <span className="idx">(05)</span>
+                {c.headline2b}
+              </span>
+            </span>
+          </div>
+        </h1>
+
+        <div className="relative z-10 mt-auto flex flex-col gap-6 px-4 pb-6 pt-10 sm:flex-row sm:items-end sm:justify-between sm:px-8 sm:pb-8 lg:px-14 lg:pb-11">
+          <p className="max-w-xs text-sm leading-snug text-[var(--frost)] sm:hidden">{c.intro}</p>
+          <div className="flex flex-wrap gap-3">
+            <Pill href="/#contact" variant="ink">
+              {c.ctaPrimary}
+            </Pill>
+            <Pill href="/#works" variant="frost">
+              {c.ctaSecondary}
+            </Pill>
+          </div>
+          {latest && (
+            <Link href={`/du-an/${latest.slug}`} className="press order-first text-sm leading-snug text-[var(--mist)] hover:text-[var(--frost)] sm:order-none sm:max-w-[360px] sm:text-right">
+              Mới nhất: {latest.title}
+              <br />
+              {latest.client}
+              {latest.status ? ` · ${latest.status}` : ""}
+            </Link>
+          )}
         </div>
       </section>
 

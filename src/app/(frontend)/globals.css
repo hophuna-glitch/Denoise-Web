@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/inter-tight";
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/geist-mono";
 @import "@fontsource/chakra-petch/400.css";
@@ -353,3 +354,52 @@ textarea:focus-visible {
 :root[data-font="plex"] { --font-body: "IBM Plex Sans Condensed", ui-sans-serif, system-ui, sans-serif; --font-code: "IBM Plex Mono", ui-monospace, monospace; }
 :root[data-font="plex"] .t-display { font-weight: 700; letter-spacing: -0.02em; line-height: 0.9; font-size: clamp(44px, 10.4vw, 168px); }
 :root[data-font="plex"] .t-h2 { font-weight: 700; letter-spacing: -0.015em; }
+
+/* ---------- Hero hướng A: lưới poster, tone xanh (đã chọn) ---------- */
+.hero-a {
+  --ink: #101820;
+  --slate: #354b60;
+  --steel: #7394ac;
+  --mist: #b8d0de;
+  --frost: #f0f5f7;
+  --rule: rgba(184, 208, 222, 0.28);
+  color: var(--mist);
+  background:
+    radial-gradient(55% 70% at 4% 104%, var(--frost) 0%, rgba(184, 208, 222, 0.85) 16%, rgba(115, 148, 172, 0.55) 38%, rgba(53, 75, 96, 0) 68%),
+    radial-gradient(70% 80% at 30% 90%, var(--slate) 0%, rgba(53, 75, 96, 0) 70%),
+    linear-gradient(205deg, var(--ink) 32%, #18242f 58%, var(--slate) 100%);
+}
+.hero-a .poster {
+  font-family: "Inter Tight Variable", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 500;
+  font-size: clamp(64px, 13.6vw, 196px);
+  line-height: 0.86;
+  letter-spacing: -0.065em;
+}
+.hero-a .poster .row { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid var(--rule); padding: 0.09em 0 0.05em; }
+.hero-a .poster .row:last-child { border-bottom: 0; }
+.hero-a .idx { font-size: clamp(10px, 1.05vw, 15px); letter-spacing: 0; color: var(--steel); }
+.hero-a .w { display: inline-flex; align-items: flex-end; }
+.hero-a .w .idx { margin: 0 0 0.9em 0.6em; }
+.hero-a .w.pre .idx { margin: 0 0.6em 0.9em 0; }
+.hero-a .w.top { align-items: flex-start; }
+.hero-a .w.top .idx { margin: 0.6em 0.6em 0 0; }
+/* Mobile: hàng 2 tách thành 2 hàng (what / we do), như bản thiết kế mobile */
+@media (max-width: 639px) {
+  .hero-a .poster .row.split { flex-direction: column; align-items: stretch; border-bottom: 0; padding: 0; }
+  .hero-a .poster .row.split > * { display: flex; padding: 0.09em 0 0.05em; border-bottom: 1px solid var(--rule); }
+  .hero-a .poster .row.split > :last-child { justify-content: flex-end; }
+  .hero-a .poster { font-size: clamp(64px, 24vw, 110px); }
+  /* vùng sáng nhỏ lại ở mobile để chữ phía dưới đủ tương phản */
+  .hero-a {
+    background:
+      radial-gradient(70% 22% at 0% 104%, rgba(240, 245, 247, 0.9) 0%, rgba(184, 208, 222, 0.5) 35%, rgba(53, 75, 96, 0) 75%),
+      radial-gradient(80% 50% at 20% 100%, var(--slate) 0%, rgba(53, 75, 96, 0) 70%),
+      linear-gradient(205deg, var(--ink) 35%, #18242f 62%, var(--slate) 100%);
+  }
+}
+.pill-ink { background: #101820; color: #f0f5f7; }
+.pill-ink:hover { background: #000; }
+.pill-ink > .pill-dot { background: #f0f5f7; color: #101820; }
+.pill-frost { padding: 0 24px; background: rgba(240, 245, 247, 0.55); color: #101820; border: 1px solid rgba(16, 24, 32, 0.35); }
+.pill-frost:hover { background: rgba(240, 245, 247, 0.85); }

@@ -4,12 +4,12 @@ import { Pill } from "./Pill";
 import { Wordmark } from "./Mark";
 
 // Menu chỉ hiện link tới các khu đang bật trong admin (Thiết kế > Các khu).
-export function Nav({ city = "Hải Phòng", sections }: { city?: string; sections?: string[] }) {
+export function Nav({ city = "Hải Phòng", sections, grid = false }: { city?: string; sections?: string[]; grid?: boolean }) {
   // Theo đúng thứ tự các khu trong admin
   const id = (href: string) => href.replace("/#", "");
   const links = sections ? sections.map((sec) => nav.find((n) => id(n.href) === sec)).filter((n): n is (typeof nav)[number] => Boolean(n)) : nav;
   return (
-    <header className="relative z-20 p-4 sm:p-6">
+    <header className={`relative z-20 ${grid ? "px-4 py-4 sm:px-8 sm:py-6 lg:px-14" : "p-4 sm:p-6"}`}>
       <div className="flex items-center justify-between gap-4">
         <div className="flex min-w-0 items-center gap-8">
           <Link href="/" className="press rounded-full bg-fg px-5 py-2.5 text-bg">

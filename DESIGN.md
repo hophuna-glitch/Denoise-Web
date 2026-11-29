@@ -99,3 +99,9 @@ Các màu rực (cam, đỏ, tím, vàng) chỉ còn ở khối màu thay chỗ 
 
 - **Hạt nền hero (dòng nước, WebGL):** độ đậm 75%, tốc độ 400%, cỡ hạt 65% (lưới ~215 ô/chiều cao hero, hạt mịn), màu nhấn Sage. Nằm dưới chữ.
 - **Slogan: chữ trơn, không hiệu ứng.** Đã thử và bỏ cả hiệu ứng tan kiểu After Effects lẫn hạt in tĩnh.
+
+## Hero hướng A (đang chờ duyệt, nhánh hero-typo-a)
+
+- Chữ thường, Inter Tight 500, dàn trên lưới kẻ mảnh, đánh số (01)–(05): "We … do / what … we do / best." — hai cụm "we do" ở hai góc đối nhau thành nhịp, không còn cảm giác lặp. Mobile: 4 hàng so le.
+- Tone hero: #101820 · #354B60 · #7394AC · #B8D0DE · #F0F5F7, vùng sáng góc dưới trái (thu nhỏ ở mobile cho đủ tương phản). Các khu khác giữ Archivo và mood cũ.
+- Symbol: bán kính 1.6 → 4.6 (trước 2 → 6.8 làm chấm dính nhau và tràn khung, bị cắt phẳng mép phải).
