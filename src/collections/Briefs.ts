@@ -2,8 +2,9 @@ import type { CollectionConfig } from "payload";
 import { loggedIn } from "./access";
 import { sectorOptions } from "./options";
 
-// Brief khách gửi từ form Liên hệ. Web tạo bản ghi qua server action (src/app/(frontend)/actions.ts),
-// không mở API công khai để tránh spam.
+// Bảng brief trong admin. Từ khi web chạy tĩnh trên Cloudflare, form Liên hệ gửi brief về email
+// (Web3Forms, xem src/components/ContactForm.tsx) nên bảng này hiện không nhận bản ghi mới; có thể nhập tay.
+// Không mở API công khai để tránh spam.
 export const Briefs: CollectionConfig = {
   slug: "briefs",
   labels: { singular: "Brief", plural: "Brief khách gửi" },

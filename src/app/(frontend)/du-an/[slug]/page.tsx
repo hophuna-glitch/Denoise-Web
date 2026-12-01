@@ -7,6 +7,13 @@ import { Pill } from "@/components/Pill";
 import { Shot } from "@/components/Shot";
 import { getCms } from "@/lib/cms";
 
+// Tạo sẵn trang cho mọi dự án khi xuất web tĩnh.
+export async function generateStaticParams() {
+  const { works } = await getCms();
+  return works.map((w) => ({ slug: w.slug }));
+}
+export const dynamicParams = false;
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const { works } = await getCms();

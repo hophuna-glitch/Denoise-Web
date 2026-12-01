@@ -44,3 +44,6 @@ next-env.d.ts
 /denoise.db*
 /media
 .env
+
+# Bản xuất tĩnh và file sao lưu
+/backups

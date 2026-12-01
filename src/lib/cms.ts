@@ -25,8 +25,12 @@ export type WorkView = {
   video?: string; // link nhúng YouTube/Vimeo
 };
 
+// Khi xuất web tĩnh, ảnh được chép từ thư mục media/ sang out/media/, nên đổi đường dẫn API của Payload thành /media/...
+const staticUrl = (u?: string | null) =>
+  u && process.env.STATIC_EXPORT === "1" ? u.replace(/^(?:https?:\/\/[^/]+)?\/api\/media\/file\//, "/media/") : (u ?? undefined);
+
 const media = (m: number | Media | null | undefined, size: "thumb" | "large" = "thumb") =>
-  m && typeof m === "object" ? (m.sizes?.[size]?.url ?? m.url ?? undefined) : undefined;
+  m && typeof m === "object" ? staticUrl(m.sizes?.[size]?.url ?? m.url) : undefined;
 
 export function toEmbed(url?: string | null) {
   if (!url) return undefined;

@@ -7,8 +7,8 @@ export const metadata: Metadata = {
   description: "Studio hình ảnh tại Hải Phòng: doanh nghiệp, F&B, sản phẩm, sự kiện. We do what we do best.",
 };
 
-// Nội dung đọc từ admin mỗi lần tải trang, để sửa trong admin là thấy ngay.
-export const dynamic = "force-dynamic";
+// Khi chạy `npm run dev`, mỗi lần tải trang đều đọc lại admin nên sửa là thấy ngay.
+// Bản đăng lên Cloudflare là web tĩnh, xuất từ admin bằng `npm run export` (xem docs/publish-guide.md).
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const { design } = await getCms();

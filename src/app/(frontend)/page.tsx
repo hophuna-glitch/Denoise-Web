@@ -229,7 +229,7 @@ function Contact({ cms }: { cms: Cms }) {
             )}
           </div>
         </div>
-        <ContactForm />
+        <ContactForm email={c.email || undefined} />
       </div>
     </section>
   );

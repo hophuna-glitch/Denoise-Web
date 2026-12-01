@@ -44,5 +44,5 @@ npm run dev            # web: http://localhost:3000, admin: /admin
 ```
 
 - Database demo: SQLite (file `denoise.db`). Ảnh upload: thư mục `media/`. Cả hai không đưa lên git.
-- Khi lên hosting: đổi sang Postgres (`@payloadcms/db-postgres`) và lưu ảnh trên dịch vụ lưu trữ (S3/R2/Vercel Blob), vì hosting kiểu Vercel không giữ file upload.
-- Chưa có gửi email báo brief mới: cần cấu hình email adapter (Resend/SMTP) khi có tên miền.
+- Đăng web lên denoiseproduction.vn: admin vẫn chạy trên máy này, web công khai là bản tĩnh trên Cloudflare Pages. Xem `docs/publish-guide.md` (`npm run deploy`, `npm run backup`).
+- Form Liên hệ trên web công khai gửi brief về email qua Web3Forms (khoá `NEXT_PUBLIC_WEB3FORMS_KEY` trong `.env`).
