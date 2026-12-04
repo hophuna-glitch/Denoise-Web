@@ -86,6 +86,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <p key={p}>{p}</p>
           ))}
         </div>
+        <div className="mt-10">
+          <Pill href={`/bao-gia?dich-vu=${s.slug}`}>Nhận báo giá</Pill>
+        </div>
 
         <section className="mt-20" aria-labelledby="lam-gi">
           <p id="lam-gi" className="t-label">
@@ -223,7 +226,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           )}
         </div>
         <div className="lg:justify-self-end">
-          <Pill href="/#contact">Gửi brief cho chúng tôi</Pill>
+          <Pill href={`/bao-gia?dich-vu=${s.slug}`}>Nhận báo giá</Pill>
         </div>
       </section>
 

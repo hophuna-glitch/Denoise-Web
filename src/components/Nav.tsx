@@ -27,7 +27,7 @@ export function Nav({ city = "Hải Phòng", sections, grid = false }: { city?: 
           <p>{city}</p>
           <p className="text-fg/60">Studio · Set · On location</p>
         </div>
-        <Pill href="/#contact" variant={grid ? "glassA" : "primary"}>Nhận báo giá</Pill>
+        <Pill href="/bao-gia" variant={grid ? "glassA" : "primary"}>Nhận báo giá</Pill>
       </div>
       <nav className="mt-4 flex gap-6 text-sm md:hidden" aria-label="Chính (di động)">
         {links.map((n) => (
