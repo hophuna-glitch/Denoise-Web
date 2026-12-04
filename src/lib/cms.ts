@@ -2,7 +2,7 @@ import config from "@payload-config";
 import { getPayload } from "payload";
 import { cache } from "react";
 import { sectors as fallbackSectors, works as fallbackWorks, type SectorKey, type Tone } from "@/content/site";
-import type { Design, Media, Project, SiteContent } from "@/payload-types";
+import type { Design, Media, Price, Project, SiteContent } from "@/payload-types";
 
 // Lớp dữ liệu cho web: đọc từ admin (Payload). Nếu database còn trống, dùng nội dung đã duyệt trong content/site.ts.
 
@@ -86,10 +86,12 @@ export const ACCENTS: Record<Design["accent"], string> = {
 
 export const getCms = cache(async () => {
   const payload = await getPayload({ config });
-  const [content, design, projects] = await Promise.all([
+  const [content, design, projects, prices] = await Promise.all([
     payload.findGlobal({ slug: "site-content", depth: 2 }) as Promise<SiteContent>,
     payload.findGlobal({ slug: "design" }) as Promise<Design>,
     payload.find({ collection: "projects", depth: 1, limit: 100, sort: "_order" }),
+    // Bảng giá có thể chưa tồn tại trong database cũ (chưa chạy `npm run dev` lần nào sau khi cập nhật): coi như chưa có giá.
+    (payload.findGlobal({ slug: "prices" }) as Promise<Price>).catch(() => ({ id: 0, note: "", rows: [] }) as Price),
   ]);
   const works = projects.docs.length ? projects.docs.map(toView) : fallbackViews;
   const bySlug = (p: number | Project | null | undefined) =>
@@ -121,6 +123,10 @@ export const getCms = cache(async () => {
       sections: sections.filter((s) => s.show !== false).map((s) => s.section),
     },
     works,
+    prices: {
+      note: prices.note || "",
+      rows: (prices.rows || []).map((r) => ({ service: r.service, item: r.item, detail: r.detail || "", price: r.price })),
+    },
     latest,
     heroThumbs,
     cardImage: (m: number | Media | null | undefined) => media(m),

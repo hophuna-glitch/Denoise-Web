@@ -18,7 +18,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const { works } = await getCms();
   const w = works.find((x) => x.slug === slug);
-  return { title: w ? `${w.title} | DeNoise Production` : "Dự án | DeNoise Production" };
+  if (!w) return { title: "Dự án | DeNoise Production" };
+  const title = `${w.title} | DeNoise Production`;
+  const description = (w.summary || `${w.sectorTitle} · ${w.client}. Dự án của DeNoise Production, studio quay phim, chụp ảnh tại Hải Phòng.`).slice(0, 155);
+  return {
+    title,
+    description,
+    alternates: { canonical: `/du-an/${w.slug}` },
+    // Dự án mẫu chưa phải nội dung thật: không để Google lập chỉ mục
+    robots: w.sample ? { index: false, follow: true } : undefined,
+    openGraph: { type: "article", locale: "vi_VN", siteName: "DeNoise Production", title, description, url: `/du-an/${w.slug}`, images: w.cover ? [{ url: w.cover }] : undefined },
+  };
 }
 
 export default async function WorkPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -51,7 +61,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
             <iframe src={w.video} title={w.title} className="size-full" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen loading="lazy" />
           </div>
         ) : (
-          <Shot tone={w.tone} sample={w.sample} src={w.gallery[0] ?? w.cover} className="mt-12 aspect-video rounded-[var(--r-frame)]">
+          <Shot tone={w.tone} sample={w.sample} src={w.gallery[0] ?? w.cover} alt={`${w.title}, ${w.client}`} priority className="mt-12 aspect-video rounded-[var(--r-frame)]">
             {!w.gallery[0] && !w.cover && <span className="absolute bottom-4 left-5 t-label !text-fg/70">Video dự án sẽ đặt tại đây</span>}
           </Shot>
         )}
@@ -85,7 +95,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
 
         <div className="mt-16 grid gap-3 sm:grid-cols-3">
           {(w.gallery.length ? w.gallery.slice(w.video ? 0 : 1) : [undefined, undefined, undefined]).map((src, k) => (
-            <Shot key={k} tone={w.tone} sample={w.sample} src={src} className="aspect-[4/5] rounded-[var(--r-card)]" />
+            <Shot key={k} tone={w.tone} sample={w.sample} src={src} alt={`${w.title}, ${w.client} (${k + 1})`} className="aspect-[4/5] rounded-[var(--r-card)]" />
           ))}
         </div>
       </article>

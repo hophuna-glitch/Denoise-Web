@@ -21,6 +21,8 @@ export function Shot({
   sample = false,
   look = false,
   src,
+  alt = "",
+  priority = false,
   className = "",
   children,
 }: {
@@ -30,6 +32,10 @@ export function Shot({
   look?: boolean;
   /** Ảnh thật. Khi chưa có, hiển thị khối màu thay chỗ. */
   src?: string;
+  /** Mô tả ảnh (SEO, trình đọc màn hình). Để trống nếu ảnh chỉ trang trí. */
+  alt?: string;
+  /** Ảnh đầu trang (nhìn thấy ngay): tải ngay, không đợi cuộn. */
+  priority?: boolean;
   className?: string;
   children?: React.ReactNode;
 }) {
@@ -37,7 +43,7 @@ export function Shot({
   return (
     <div className={`shot overflow-hidden ${look ? "look" : ""} ${positioned} ${className}`} style={{ background: tones[tone] }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      {src && <img className="cover" src={src} alt="" />}
+      {src && <img className="cover" src={src} alt={alt} loading={priority ? "eager" : "lazy"} decoding="async" />}
       {look && <i className="tint" aria-hidden />}
       {/* Hạt chỉ phủ khối màu thay chỗ và thumbnail có look chung; ảnh gốc giữ nguyên */}
       {(!src || look) && <div className="grain" aria-hidden />}

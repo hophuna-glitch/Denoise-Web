@@ -14,6 +14,11 @@ Sửa nội dung trong admin → chạy `npm run deploy` → web trên tên mi�
    ```
    Trình duyệt mở ra, bấm *Allow*.
 
+## Sau khi cập nhật code (lần đầu có Bảng giá)
+
+Sau khi `git pull`, chạy `npm run dev` một lần và mở `/admin` để database tự thêm mục **Bảng giá**. Rồi vào **Nội dung › Bảng giá** nhập giá cho từng trang dịch vụ.
+Chưa nhập giá thì trang dịch vụ không hiện bảng giá (web không bao giờ hiện giá mẫu).
+
 ## Đăng web
 
 ```bash
@@ -42,3 +47,9 @@ Chỉ muốn xuất để xem thử, không đăng: `npm run export`.
 
 - Brief khách gửi về **email** (Web3Forms), không vào bảng *Brief khách gửi* trong admin.
 - Sửa admin xong phải `npm run deploy` thì web trên tên miền mới đổi.
+
+## SEO sau khi có tên miền
+
+- Địa chỉ gốc dùng cho sitemap và dữ liệu có cấu trúc là `https://denoiseproduction.vn` (đổi bằng `NEXT_PUBLIC_SITE_URL` trong `.env` nếu đổi tên miền).
+- Sau khi web lên: vào **search.google.com/search-console**, thêm `denoiseproduction.vn`, gửi `https://denoiseproduction.vn/sitemap.xml`.
+- Dự án có bật ô *Dự án mẫu* tự được đặt "không lập chỉ mục" và không nằm trong sitemap. Tắt ô này khi dự án đã là thật.

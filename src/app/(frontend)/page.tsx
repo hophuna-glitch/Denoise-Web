@@ -1,13 +1,17 @@
+import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
 import { Footer } from "@/components/Footer";
 import { HeroGrain } from "@/components/HeroGrain";
+import { JsonLd } from "@/components/JsonLd";
 import { Arrow, DotMark } from "@/components/Mark";
 import { Nav } from "@/components/Nav";
 import { Pill } from "@/components/Pill";
 import { Shot } from "@/components/Shot";
 import { WorksGrid } from "@/components/WorksGrid";
+import { serviceForSector, services } from "@/content/services";
 import { sectors } from "@/content/site";
 import { getCms, type Cms } from "@/lib/cms";
+import { localBusiness } from "@/lib/seo";
 
 // Thứ tự grid + độ lệch ở desktop (cột bọc dùng lg:contents)
 const order = ["lg:order-1 lg:mt-24", "lg:order-2", "lg:order-3 lg:mt-40", "lg:order-4 lg:mt-12"];
@@ -28,6 +32,7 @@ export default async function Home() {
 
   return (
     <main className="mx-auto max-w-[1440px] px-3 pt-3 sm:px-5 sm:pt-5">
+      <JsonLd data={localBusiness({ phone: c.phone || undefined, email: c.email || undefined, address: c.address || undefined, instagram: c.instagram || undefined })} />
       {/* HERO · hướng A: lưới poster, chữ thường đánh số. Chữ lấy từ admin (Nội dung trang chủ > Hero). */}
       <section className="hero-a relative flex min-h-[min(100svh,920px)] flex-col overflow-hidden rounded-[var(--r-frame)]">
         <HeroGrain {...design.grain} />
@@ -122,7 +127,7 @@ function Services({ cms }: { cms: Cms }) {
               const card = cards[i];
               const img = cms.cardImage(card.image);
               return (
-                <article key={card.id ?? i} className={`group ${order[i]}`}>
+                <article key={card.id ?? i} className={`group relative ${order[i]}`}>
                   <Shot
                     tone={sectors[card.sector].tone}
                     src={img}
@@ -136,7 +141,9 @@ function Services({ cms }: { cms: Cms }) {
                     <p className="absolute inset-x-3 bottom-3 z-10 text-xs leading-snug text-fg/90 sm:inset-x-4 sm:bottom-12 sm:text-sm">{card.lead}</p>
                   </Shot>
                   <h3 className="mt-4 text-[clamp(17px,5vw,24px)] font-semibold uppercase leading-none tracking-[-0.02em] sm:mt-5" style={{ fontStretch: "112%" }}>
-                    {card.title}
+                    <Link href={`/dich-vu/${serviceForSector[card.sector]}`} className="after:absolute after:inset-0 after:content-['']">
+                      {card.title}
+                    </Link>
                   </h3>
                   <p className="mt-1.5 text-[13px] text-muted sm:text-sm">{card.en}</p>
                 </article>
@@ -145,6 +152,15 @@ function Services({ cms }: { cms: Cms }) {
           </div>
         ))}
       </div>
+
+      <nav aria-label="Các dịch vụ" className="mt-16 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-6 text-[15px]">
+        <span className="t-label">Dịch vụ</span>
+        {services.map((sv) => (
+          <Link key={sv.slug} href={`/dich-vu/${sv.slug}`} className="text-fg/80 underline decoration-line underline-offset-4 transition-colors duration-[240ms] hover:text-fg hover:decoration-fg">
+            {sv.nav}
+          </Link>
+        ))}
+      </nav>
     </section>
   );
 }

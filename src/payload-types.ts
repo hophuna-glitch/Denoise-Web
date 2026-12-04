@@ -94,10 +94,12 @@ export interface Config {
   globals: {
     'site-content': SiteContent;
     design: Design;
+    prices: Price;
   };
   globalsSelect: {
     'site-content': SiteContentSelect<false> | SiteContentSelect<true>;
     design: DesignSelect<false> | DesignSelect<true>;
+    prices: PricesSelect<false> | PricesSelect<true>;
   };
   locale: null;
   widgets: {
@@ -562,7 +564,7 @@ export interface SiteContent {
  */
 export interface Design {
   id: number;
-  font: 'geist' | 'archivo' | 'chakra' | 'plex';
+  font: 'archivo' | 'geist' | 'chakra' | 'plex';
   accent: 'sage' | 'champagne' | 'mauve' | 'oxblood';
   grain?: {
     mode?: ('water' | 'drift' | 'off') | null;
@@ -581,6 +583,36 @@ export interface Design {
     | {
         section: 'services' | 'works' | 'process' | 'contact';
         show?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Giá hiện công khai trên từng trang dịch vụ. Để trống thì không hiện bảng giá.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "prices".
+ */
+export interface Price {
+  id: number;
+  /**
+   * Ví dụ: giá đã/chưa gồm VAT, giá có thể thay đổi theo brief. Chữ này hiện dưới mọi bảng giá.
+   */
+  note?: string | null;
+  /**
+   * Kéo để đổi thứ tự. Mỗi dòng thuộc một trang dịch vụ.
+   */
+  rows?:
+    | {
+        service: 'quay-chup-doanh-nghiep' | 'chup-anh-san-pham-fnb' | 'quay-chup-su-kien' | 'music-video';
+        item: string;
+        detail?: string | null;
+        /**
+         * Ví dụ: Từ 3.000.000đ
+         */
+        price: string;
         id?: string | null;
       }[]
     | null;
@@ -662,6 +694,25 @@ export interface DesignSelect<T extends boolean = true> {
     | {
         section?: T;
         show?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "prices_select".
+ */
+export interface PricesSelect<T extends boolean = true> {
+  note?: T;
+  rows?:
+    | T
+    | {
+        service?: T;
+        item?: T;
+        detail?: T;
+        price?: T;
         id?: T;
       };
   updatedAt?: T;

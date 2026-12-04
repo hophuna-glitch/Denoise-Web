@@ -15,6 +15,7 @@ export function WorksGrid({ works }: { works: WorkView[] }) {
             tone={w.tone}
             sample={w.sample}
             src={w.cover}
+            alt={`${w.title}, ${w.client}`}
             look
             className="absolute inset-0 transition-transform duration-[600ms] [transition-timing-function:var(--ease-out)] group-hover:scale-[1.03]"
           />

@@ -19,6 +19,7 @@ Admin dùng Payload CMS, chạy chung với web. Địa chỉ: `<tên miền>/ad
 | Thêm / sửa / xóa dự án | **Dự án** |
 | Thứ tự dự án trên lưới | **Dự án**, kéo biểu tượng ⋮⋮ ở đầu dòng |
 | Ảnh | Kéo thả ngay trong ô **Ảnh bìa / Ảnh chi tiết** của dự án, hoặc vào **Thư viện ảnh** |
+| Bảng giá hiện trên 4 trang dịch vụ | **Nội dung › Bảng giá** (để trống thì trang không hiện bảng giá) |
 | Font, màu nhấn, hạt, độ mạnh look | **Thiết kế** |
 | Ẩn / hiện, đổi thứ tự các khu | **Thiết kế > Các khu trên trang chủ** |
 | Brief khách gửi | **Brief khách gửi** (đổi trạng thái: Mới / Đã liên hệ / Đã báo giá / Xong) |

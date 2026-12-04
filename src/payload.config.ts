@@ -11,6 +11,7 @@ import { Media } from "./collections/Media";
 import { Projects } from "./collections/Projects";
 import { Users } from "./collections/Users";
 import { Design } from "./globals/Design";
+import { Prices } from "./globals/Prices";
 import { SiteContent } from "./globals/SiteContent";
 
 const filename = fileURLToPath(import.meta.url);
@@ -28,7 +29,7 @@ export default buildConfig({
     fallbackLanguage: "vi",
   },
   collections: [Projects, Media, Briefs, Users],
-  globals: [SiteContent, Design],
+  globals: [SiteContent, Design, Prices],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: { outputFile: path.resolve(dirname, "payload-types.ts") },

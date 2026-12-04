@@ -1,10 +1,21 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { getCms } from "@/lib/cms";
+import { SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "DeNoise Production | Studio hình ảnh Hải Phòng",
-  description: "Studio hình ảnh tại Hải Phòng: doanh nghiệp, F&B, sản phẩm, sự kiện. We do what we do best.",
+  metadataBase: new URL(SITE_URL),
+  title: "DeNoise Production | Quay phim, chụp ảnh tại Hải Phòng",
+  description: "Studio quay phim, chụp ảnh tại Hải Phòng: clip và TVC doanh nghiệp, ảnh sản phẩm, F&B, sự kiện, Music Video. We do what we do best.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "vi_VN",
+    siteName: "DeNoise Production",
+    title: "DeNoise Production | Quay phim, chụp ảnh tại Hải Phòng",
+    description: "Clip và TVC doanh nghiệp, ảnh sản phẩm, F&B, sự kiện, Music Video tại Hải Phòng.",
+    url: "/",
+  },
 };
 
 // Khi chạy `npm run dev`, mỗi lần tải trang đều đọc lại admin nên sửa là thấy ngay.
