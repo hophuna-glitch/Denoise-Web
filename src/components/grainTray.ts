@@ -22,15 +22,15 @@ export function startGrainTray(host: HTMLElement, canvas: HTMLCanvasElement, opt
   const R = 28 * Math.sqrt(AREA / (520 * (density / 0.75))); // tầm đẩy co theo mật độ: vũng khi nghiêng giữ tỉ lệ, máy vẫn nhẹ
   // Hướng A "mặt nước lặng": đẩy mềm, lực nghiêng giảm cùng tỉ lệ (vũng dồn góc giữ cỡ), có độ sánh
   const K = 1600; // lực đẩy (mềm)
-  const G = 210 * Math.min(2, speed / 2 + 0.5); // lực nghiêng tối đa (nhanh gấp 1.5 lần bản trước)
+  const G = 140 * Math.min(2, speed / 2 + 0.5); // lực nghiêng tối đa
   const VISC = 0.55; // độ sánh: hạt hoà vận tốc với hạt lân cận, trôi thành mảng
-  const VMAX = 240; // trần tốc độ (px/s), tránh hạt bắn loạn
+  const VMAX = 160; // trần tốc độ (px/s), tránh hạt bắn loạn
 
   let W = 0, H = 0, dpr = 1, N = 0;
   let x = new Float32Array(0), y = new Float32Array(0), vx = new Float32Array(0), vy = new Float32Array(0);
   // Khay lắc nhẹ khi không ai tác động. Pha lệch để ngay từ khung đầu đã nghiêng sẵn, hạt chảy luôn chứ không đứng yên chờ.
-  const idleX = (t: number) => 0.34 * Math.sin(t * 0.5 + 1.1);
-  const idleY = (t: number) => 0.28 * Math.cos(t * 0.42 + 0.4);
+  const idleX = (t: number) => 0.12 * Math.sin(t * 0.13 + 1.0);
+  const idleY = (t: number) => 0.08 * Math.cos(t * 0.1 + 0.4);
   let gx = idleX(0), gy = idleY(0), tx = gx, ty = gy; // nghiêng hiện tại / nghiêng mục tiêu (-1..1)
   let lastInput = -1e9, raf = 0, last = 0, visible = true, t = 0;
   let cols = 0, rows = 0, head = new Int32Array(0), next = new Int32Array(0);
@@ -62,7 +62,7 @@ export function startGrainTray(host: HTMLElement, canvas: HTMLCanvasElement, opt
     t += dt;
     // Không ai tác động: khay lắc rất nhẹ để hạt vẫn chuyển động
     if (t - lastInput > 2.5) { tx = idleX(t); ty = idleY(t); }
-    const ease = 1 - Math.exp(-dt * 2.2); // đổi hướng nghiêng êm
+    const ease = 1 - Math.exp(-dt * 1.4); // đổi hướng nghiêng êm
     gx += (tx - gx) * ease; gy += (ty - gy) * ease;
     const ax0 = gx * G, ay0 = gy * G;
 
@@ -71,7 +71,7 @@ export function startGrainTray(host: HTMLElement, canvas: HTMLCanvasElement, opt
       const c = ((y[i] / R) | 0) * cols + ((x[i] / R) | 0);
       next[i] = head[c]; head[c] = i;
     }
-    const damp = Math.exp(-dt * 3.2);
+    const damp = Math.exp(-dt * 4);
     const R2 = R * R;
     // Thành khay "mềm": đẩy hạt ra trước khi chạm viền, để hạt không trượt dọc viền thành đường thẳng
     const M = R * 1.6, KW = K * 1.8, WM = W - M, HM = H - M;
