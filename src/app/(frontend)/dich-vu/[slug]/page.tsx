@@ -33,7 +33,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   if (!s) notFound();
   const { works, content, design, prices } = await getCms();
 
-  const related = works.filter((w) => s.sectors.includes(w.sector) && !w.sample);
+  // Tối đa 5 dự án thật đúng lĩnh vực của trang, theo thứ tự kéo thả trong admin
+  const related = works.filter((w) => s.sectors.includes(w.sector) && !w.sample).slice(0, 5);
   const rows = prices.rows.filter((r) => r.service === s.slug);
   const steps = (content.steps || []).slice(0, 4);
   const others = services.filter((x) => x.slug !== s.slug);
@@ -138,9 +139,12 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         {related.length > 0 && (
           <section className="mt-20" aria-labelledby="du-an">
             <p id="du-an" className="t-label">
-              / Dự án liên quan
+              / Dự án {s.nav.toLowerCase()}
             </p>
             <WorksGrid works={related} />
+            <Link href="/#works" className="t-label press mt-8 inline-block hover:text-fg">
+              Xem tất cả dự án →
+            </Link>
           </section>
         )}
 
