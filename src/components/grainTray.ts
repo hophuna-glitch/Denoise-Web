@@ -28,10 +28,21 @@ export function startGrainTray(host: HTMLElement, canvas: HTMLCanvasElement, opt
 
   let W = 0, H = 0, dpr = 1, N = 0;
   let x = new Float32Array(0), y = new Float32Array(0), vx = new Float32Array(0), vy = new Float32Array(0);
-  // Khay lắc nhẹ khi không ai tác động. Pha lệch để ngay từ khung đầu đã nghiêng sẵn, hạt chảy luôn chứ không đứng yên chờ.
-  const idleX = (t: number) => 0.12 * Math.sin(t * 0.13 + 1.0);
-  const idleY = (t: number) => 0.08 * Math.cos(t * 0.1 + 0.4);
-  let gx = idleX(0), gy = idleY(0), tx = gx, ty = gy; // nghiêng hiện tại / nghiêng mục tiêu (-1..1)
+  // Khay lắc rất nhẹ khi không ai tác động, bắt đầu từ thẳng: nghiêng đều cả khay ngay lúc vào trang làm cả đám hạt
+  // trượt như một khối, để lại mép thẳng song song với khung.
+  const idleX = (t: number) => 0.12 * Math.sin(t * 0.13);
+  const idleY = (t: number) => 0.08 * Math.sin(t * 0.1);
+  let gx = 0, gy = 0, tx = 0, ty = 0; // nghiêng hiện tại / nghiêng mục tiêu (-1..1)
+  // Dòng chảy ngầm: trường xoáy mượt, không nén (div = 0), xoay lệch khung và đổi theo thời gian. Hạt trôi theo dòng
+  // (không qua quán tính nên không bị văng dồn thành vệt). Mỗi vùng trôi một hướng riêng nên mặt nước chảy ngay
+  // từ khung đầu, mép đám hạt luôn gợn chứ không thẳng.
+  const FLOW = 14; // tốc độ dòng chảy ngầm (px/s), giữ nhẹ để tốc độ chung như cũ
+  const ROT = 0.45, CR = Math.cos(ROT), SR = Math.sin(ROT);
+  const FCELL = 24; // ô lưới tính dòng chảy (px), hạt tra theo ô cho nhẹ máy
+  const K1 = (2 * Math.PI) / 520, K2 = (2 * Math.PI) / 430, K3 = (2 * Math.PI) / 760;
+  let fcols = 0, frows = 0, fu = new Float32Array(0), fv = new Float32Array(0);
+  // Rung rất nhỏ từng hạt (dưới 1/5 điểm ảnh): đủ phá thế xếp hàng khi hạt bị dồn chặt, mắt không thấy nhấp nháy
+  const JIT = 0.18;
   let lastInput = -1e9, raf = 0, last = 0, visible = true, t = 0;
   let cols = 0, rows = 0, head = new Int32Array(0), next = new Int32Array(0);
   let img: ImageData | null = null, buf = new Uint32Array(0);
@@ -45,6 +56,8 @@ export function startGrainTray(host: HTMLElement, canvas: HTMLCanvasElement, opt
       y[i] = RADIUS + Math.random() * (H - 2 * RADIUS);
     }
     cols = Math.ceil(W / R) + 1; rows = Math.ceil(H / R) + 1;
+    fcols = Math.ceil(W / FCELL) + 1; frows = Math.ceil(H / FCELL) + 1;
+    fu = new Float32Array(fcols * frows); fv = new Float32Array(fcols * frows);
     head = new Int32Array(cols * rows); next = new Int32Array(N);
   }
 
@@ -65,6 +78,20 @@ export function startGrainTray(host: HTMLElement, canvas: HTMLCanvasElement, opt
     const ease = 1 - Math.exp(-dt * 1.4); // đổi hướng nghiêng êm
     gx += (tx - gx) * ease; gy += (ty - gy) * ease;
     const ax0 = gx * G, ay0 = gy * G;
+
+    // psi = sin(p)·sin(q) (trục xoay ROT) + 0.6·sin(r); vận tốc dòng = (∂psi/∂y, -∂psi/∂x)
+    const sc = FLOW / K1;
+    for (let cy = 0; cy < frows; cy++) {
+      const py = cy * FCELL;
+      for (let cx = 0; cx < fcols; cx++) {
+        const px = cx * FCELL;
+        const p = (px * CR + py * SR) * K1 + t * 0.31, q = (py * CR - px * SR) * K2 - t * 0.23, r = (px * 0.6 + py * 0.8) * K3 + t * 0.17;
+        const a = K1 * Math.cos(p) * Math.sin(q), b = K2 * Math.sin(p) * Math.cos(q), cr = 0.6 * K3 * Math.cos(r);
+        const dx = a * CR - b * SR + cr * 0.6, dy = a * SR + b * CR + cr * 0.8;
+        const c = cy * fcols + cx;
+        fu[c] = sc * dy; fv[c] = -sc * dx;
+      }
+    }
 
     head.fill(-1);
     for (let i = 0; i < N; i++) {
@@ -101,7 +128,9 @@ export function startGrainTray(host: HTMLElement, canvas: HTMLCanvasElement, opt
       const sp = Math.hypot(nvx, nvy);
       if (sp > VMAX) { nvx *= VMAX / sp; nvy *= VMAX / sp; }
       vx[i] = nvx; vy[i] = nvy;
-      x[i] += vx[i] * dt; y[i] += vy[i] * dt;
+      const fc = ((y[i] / FCELL) | 0) * fcols + ((x[i] / FCELL) | 0);
+      x[i] += (vx[i] + fu[fc]) * dt + (Math.random() - 0.5) * JIT;
+      y[i] += (vy[i] + fv[fc]) * dt + (Math.random() - 0.5) * JIT;
       // Chạm viền: nảy nhẹ, êm (không lệch ngẫu nhiên); thành khay mềm ở trên đã giữ hạt khỏi viền
       if (x[i] < RADIUS) { x[i] = RADIUS; vx[i] = Math.abs(vx[i]) * 0.25; }
       else if (x[i] > W - RADIUS) { x[i] = W - RADIUS; vx[i] = -Math.abs(vx[i]) * 0.25; }
