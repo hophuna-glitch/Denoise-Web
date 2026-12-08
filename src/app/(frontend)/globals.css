@@ -412,3 +412,61 @@ textarea:focus-visible {
 .pill-glass-a { color: #f0f5f7; }
 .glass-a:hover, .pill-glass-a:hover { background: rgba(53, 75, 96, 0.62); }
 .pill-glass-a > .pill-dot { background: #b8d0de; color: #101820; }
+
+/* ---------- Thân bài viết (/bai-viet): chữ đọc dài, cùng hệ chữ của web ---------- */
+.prose-dn {
+  font-size: 18px;
+  line-height: 1.7;
+  color: rgb(241 238 232 / 0.88);
+  text-wrap: pretty;
+}
+.prose-dn > * + * { margin-top: 1.1em; }
+.prose-dn h2,
+.prose-dn h3,
+.prose-dn h4 { color: var(--fg); text-wrap: balance; }
+.prose-dn h2 {
+  margin-top: 2.4em;
+  font-weight: 650;
+  font-stretch: 108%;
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+.prose-dn h3 {
+  margin-top: 2em;
+  font-weight: 600;
+  font-stretch: 105%;
+  font-size: 21px;
+  line-height: 1.25;
+}
+.prose-dn h2 + *,
+.prose-dn h3 + * { margin-top: 0.6em; }
+.prose-dn strong { color: var(--fg); font-weight: 600; }
+.prose-dn a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: rgb(241 238 232 / 0.35);
+  text-underline-offset: 0.2em;
+}
+.prose-dn a:hover { text-decoration-color: var(--fg); }
+.prose-dn ul,
+.prose-dn ol { padding-left: 1.3em; }
+.prose-dn ul { list-style: disc; }
+.prose-dn ol { list-style: decimal; }
+.prose-dn li + li { margin-top: 0.35em; }
+.prose-dn li::marker { color: var(--muted); }
+.prose-dn blockquote {
+  border-left: 1px solid var(--line);
+  padding-left: 1.2em;
+  color: var(--fg);
+  font-size: 1.1em;
+}
+.prose-dn hr { border: 0; border-top: 1px solid var(--line); margin: 2.4em 0; }
+.prose-dn img { border-radius: var(--r-card); width: 100%; height: auto; }
+.prose-dn code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--surface);
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+}

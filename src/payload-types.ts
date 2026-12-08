@@ -68,6 +68,7 @@ export interface Config {
   blocks: {};
   collections: {
     projects: Project;
+    posts: Post;
     media: Media;
     briefs: Brief;
     users: User;
@@ -79,6 +80,7 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
+    posts: PostsSelect<false> | PostsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     briefs: BriefsSelect<false> | BriefsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -222,6 +224,82 @@ export interface Media {
   };
 }
 /**
+ * AI chỉ tạo bản nháp. Bài chỉ đăng được khi đã tích “Đã có người đọc duyệt”.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts".
+ */
+export interface Post {
+  id: number;
+  title: string;
+  /**
+   * Để trống: tự tạo từ tiêu đề. Web: /bai-viet/<đường dẫn>.
+   */
+  slug?: string | null;
+  /**
+   * Dán nguyên câu trả lời của ChatGPT / Claude / Gemini (đúng mẫu trong docs/seo-guide.md) rồi bấm Lưu nháp. Nội dung sẽ chuyển vào ô Nội dung bên dưới và ô này tự xóa. Dán lại là ghi đè nội dung cũ.
+   */
+  markdown?: string | null;
+  /**
+   * 1–2 câu hiện ở danh sách bài và dưới tiêu đề.
+   */
+  excerpt?: string | null;
+  /**
+   * Ảnh thật của studio. Không dùng ảnh AI hay ảnh lấy trên mạng.
+   */
+  cover?: (number | null) | Media;
+  content?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  sector?: ('corporate' | 'fnb' | 'product' | 'event' | 'music') | null;
+  /**
+   * Dự án thật làm dẫn chứng, hiện cuối bài.
+   */
+  relatedProjects?: (number | Project)[] | null;
+  seo?: {
+    /**
+     * Khoảng 50–60 ký tự, có từ khóa chính. Để trống: dùng tiêu đề bài.
+     */
+    metaTitle?: string | null;
+    /**
+     * Khoảng 140–160 ký tự. Để trống: dùng phần tóm tắt.
+     */
+    metaDescription?: string | null;
+    /**
+     * Ví dụ: quay phim doanh nghiệp Hải Phòng. Chỉ để team theo dõi.
+     */
+    focusKeyword?: string | null;
+  };
+  /**
+   * Đã kiểm tra giá, chính sách, tên khách, số liệu là thật. Bắt buộc trước khi đăng.
+   */
+  reviewed?: boolean | null;
+  aiAssisted?: boolean | null;
+  /**
+   * Để trống: lấy ngày bấm Đăng.
+   */
+  publishedAt?: string | null;
+  /**
+   * Bài dựa trên tài liệu nào, ai cung cấp. Không hiện trên web.
+   */
+  sourceNotes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "briefs".
  */
@@ -290,6 +368,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'projects';
         value: number | Project;
+      } | null)
+    | ({
+        relationTo: 'posts';
+        value: number | Post;
       } | null)
     | ({
         relationTo: 'media';
@@ -372,6 +454,34 @@ export interface ProjectsSelect<T extends boolean = true> {
   tone?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts_select".
+ */
+export interface PostsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  markdown?: T;
+  excerpt?: T;
+  cover?: T;
+  content?: T;
+  sector?: T;
+  relatedProjects?: T;
+  seo?:
+    | T
+    | {
+        metaTitle?: T;
+        metaDescription?: T;
+        focusKeyword?: T;
+      };
+  reviewed?: T;
+  aiAssisted?: T;
+  publishedAt?: T;
+  sourceNotes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -562,7 +672,7 @@ export interface SiteContent {
  */
 export interface Design {
   id: number;
-  font: 'geist' | 'archivo' | 'chakra' | 'plex';
+  font: 'archivo' | 'geist' | 'chakra' | 'plex';
   accent: 'sage' | 'champagne' | 'mauve' | 'oxblood';
   grain?: {
     mode?: ('water' | 'drift' | 'off') | null;

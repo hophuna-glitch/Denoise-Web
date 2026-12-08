@@ -8,6 +8,7 @@ import { fileURLToPath } from "url";
 
 import { Briefs } from "./collections/Briefs";
 import { Media } from "./collections/Media";
+import { Posts } from "./collections/Posts";
 import { Projects } from "./collections/Projects";
 import { Users } from "./collections/Users";
 import { Design } from "./globals/Design";
@@ -27,7 +28,7 @@ export default buildConfig({
     supportedLanguages: { vi },
     fallbackLanguage: "vi",
   },
-  collections: [Projects, Media, Briefs, Users],
+  collections: [Projects, Posts, Media, Briefs, Users],
   globals: [SiteContent, Design],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || "",

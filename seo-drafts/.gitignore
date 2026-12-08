@@ -1,0 +1,4 @@
+# Bản nháp riêng trên máy, không đưa lên git
+*.md
+!README.md
+!_mau.md
