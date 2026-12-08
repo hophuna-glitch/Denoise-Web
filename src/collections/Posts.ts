@@ -13,8 +13,9 @@ export const Posts: CollectionConfig = {
   admin: {
     useAsTitle: "title",
     group: "Nội dung",
-    defaultColumns: ["title", "sector", "_status", "reviewed", "publishedAt"],
-    description: "AI chỉ tạo bản nháp. Bài chỉ đăng được khi đã tích “Đã có người đọc duyệt”.",
+    defaultColumns: ["title", "sector", "_status", "reviewed", "publishOn", "publishedAt"],
+    description:
+      "AI chỉ tạo bản nháp. Bài chỉ đăng được khi đã tích “Đã có người đọc duyệt”. Đã duyệt mà chưa bấm Đăng: máy văn phòng tự đăng dần (xem Hẹn ngày đăng).",
   },
   versions: { drafts: true, maxPerDoc: 20 },
   access: {
@@ -35,6 +36,7 @@ export const Posts: CollectionConfig = {
         data.slug ||= slugify(p.slug || data.title || "");
         data.excerpt ||= p.excerpt;
         data.sector ||= p.sector;
+        data.sourceNotes ||= p.sourceNotes;
         data.seo = {
           ...data.seo,
           metaTitle: data.seo?.metaTitle || p.metaTitle,
@@ -136,6 +138,17 @@ export const Posts: CollectionConfig = {
       admin: { position: "sidebar", description: "Đã kiểm tra giá, chính sách, tên khách, số liệu là thật. Bắt buộc trước khi đăng." },
       validate: (value: boolean | null | undefined, { data }: { data: Partial<{ _status: string }> }) =>
         data?._status === "published" && !value ? "Cần người trong team đọc duyệt trước khi đăng (tích ô này)." : true,
+    },
+    {
+      name: "publishOn",
+      type: "date",
+      label: "Hẹn ngày đăng",
+      admin: {
+        position: "sidebar",
+        date: { pickerAppearance: "dayOnly", displayFormat: "dd/MM/yyyy" },
+        description:
+          "Chỉ áp dụng cho bài đã tích duyệt. Có ngày: máy văn phòng tự đăng từ ngày đó. Để trống: vào hàng chờ, mỗi lượt đăng 1 bài. Muốn đăng ngay thì bấm Đăng.",
+      },
     },
     { name: "aiAssisted", type: "checkbox", label: "Bản nháp do AI viết", admin: { position: "sidebar", readOnly: true } },
     {

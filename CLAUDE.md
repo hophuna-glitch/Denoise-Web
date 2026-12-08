@@ -15,6 +15,7 @@ Trước mỗi tác vụ, tự chọn skill khớp nhất trong `.claude/skills/
 | Logo, wordmark, bộ nhận diện | `logo-design` | — |
 | Minh họa SVG cho dịch vụ/tính năng | `spotkit` | — |
 | Deck, slide, proposal, pitch khách | `ppt-agent` | — |
+| Viết bài SEO nháp cho web (từ hàng chờ chủ đề + tư liệu) | `seo-writer` | — |
 | Video motion bằng code (intro, lower third, social clip) | `remocn-video` (+ `remocn`, `remocn-add`, `remocn-setup` khi cần) | — |
 
 Mặc định cho mọi việc front end ở repo này: `better-design` khi chốt hướng, rồi `frontend-design-deslop` + `make-interfaces-feel-better` trước khi báo xong.

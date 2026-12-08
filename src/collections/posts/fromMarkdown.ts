@@ -13,6 +13,7 @@ export type ParsedPost = {
   metaDescription?: string;
   focusKeyword?: string;
   sector?: string;
+  sourceNotes?: string;
   body: string;
 };
 
@@ -36,6 +37,8 @@ const KEYS: Record<string, keyof Omit<ParsedPost, "body">> = {
   tu_khoa: "focusKeyword",
   sector: "sector",
   linh_vuc: "sector",
+  sources: "sourceNotes",
+  nguon: "sourceNotes",
 };
 
 const unquote = (v: string) => v.trim().replace(/^(["'])(.*)\1$/, "$2").trim();

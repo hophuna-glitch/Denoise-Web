@@ -12,6 +12,7 @@ Dùng được với gói trả phí có sẵn (Claude Pro, ChatGPT Plus, Google
 3. **Đưa bài vào admin** bằng một trong ba cách (mục *Ba cách đưa bài vào*).
 4. **Đọc duyệt** (mục *Trước khi bấm Đăng*). Gắn ảnh bìa thật, chọn *Dự án liên quan*, tích **Đã có người đọc duyệt**.
 5. Bấm **Đăng** → chạy `npm run deploy` (bản web tĩnh) để bài lên tên miền.
+   Hoặc để máy văn phòng **tự đăng dần**: chỉ cần tích duyệt, không bấm Đăng (mục *Chạy tự động*).
 
 ## Câu lệnh mẫu cho AI
 
@@ -73,6 +74,41 @@ AI hay bọc bài trong ```` ```markdown ```` khi trả lời: cứ dán nguyên
 - [ ] Có ít nhất 1 *Dự án liên quan* (dự án thật, không phải dự án mẫu).
 - [ ] Đọc thành tiếng đoạn đầu: nghe như người làm nghề nói, không giống văn quảng cáo.
 
+## Chạy tự động trên máy văn phòng
+
+Máy văn phòng bật 24/7 giữ database, ảnh, và là máy deploy. Hai việc chạy theo lịch:
+
+| Lượt | Lệnh | Làm gì | Gợi ý lịch |
+|---|---|---|---|
+| **Viết** | `node scripts/seo-write.mjs` | Claude Code lấy chủ đề đầu hàng chờ (`seo/chu-de.md`), gom dữ liệu admin + tư liệu (`seo/nguon.md`), viết 1 bài, nhập vào admin dạng **nháp**. Hàng chờ trống thì chỉ ghi 5 đề xuất chủ đề. | Thứ 2, 9:00 |
+| **Đăng** | `node scripts/seo-publish.mjs` | Đăng bài **đã tích duyệt** tới lượt, rồi `npm run deploy`. | Thứ 3 và thứ 6, 6:00 |
+
+Lượt đăng chọn bài thế này:
+- Bài đã duyệt có **Hẹn ngày đăng** đã tới: đăng hết.
+- Bài đã duyệt để trống ngày: hàng chờ, mỗi lượt 1 bài (đổi bằng `SEO_MAX_PER_RUN` trong `.env`).
+- Bài chưa duyệt, hoặc còn chữ `[CẦN BỔ SUNG]`: không bao giờ đăng.
+- Admin đang mở (`npm run dev`, cổng 3000): bỏ lượt, vì xuất web tĩnh đụng thư mục của admin. Duyệt xong nhớ tắt cửa sổ admin.
+
+Xem thử lượt đăng mà không đăng: `node scripts/seo-publish.mjs --thu`. Nhật ký: `seo-drafts/_nhat-ky.log`.
+
+### Cài một lần
+
+1. Máy văn phòng đã chạy được `npm run deploy` (xem `docs/publish-guide.md`).
+2. **Google Drive cho máy tính**: đăng nhập tài khoản chứa tư liệu. Khánh chép tư liệu dùng được từ ổ cứng vào một thư mục Drive.
+3. **Khai nguồn và chủ đề**: chạy `node scripts/seo-write.mjs` một lần để tạo `seo/nguon.md` và `seo/chu-de.md` từ mẫu, rồi sửa hai file đó.
+4. **Claude Code**: cài theo hướng dẫn chính thức tại claude.com/claude-code. Mở PowerShell trong thư mục code, gõ `claude`, chọn đăng nhập bằng **tài khoản Claude Pro** (không dùng API key). Thoát ra.
+   Trong claude.ai › Settings › Privacy: tắt cho phép dùng dữ liệu để cải thiện mô hình, vì AI sẽ đọc brief của khách.
+5. **Đặt lịch** (Windows, PowerShell, sửa `C:\DeNoise-Web` thành thư mục code):
+   ```powershell
+   schtasks /Create /TN "DeNoise SEO viet" /SC WEEKLY /D MON /ST 09:00 /TR "cmd /c cd /d C:\DeNoise-Web && node scripts\seo-write.mjs"
+   schtasks /Create /TN "DeNoise SEO dang" /SC WEEKLY /D TUE,FRI /ST 06:00 /TR "cmd /c cd /d C:\DeNoise-Web && node scripts\seo-publish.mjs"
+   ```
+   Chạy thử ngay: `schtasks /Run /TN "DeNoise SEO viet"`.
+
+Lượt viết dùng hạn mức của gói Claude Pro (chung với chat). 1 bài/lượt là nhẹ; hết hạn mức thì lượt đó lỗi, ghi vào nhật ký, tuần sau chạy lại.
+Quyền của AI trong lượt viết bị giới hạn: chỉ đọc, ghi trong `seo-drafts/` và `seo/chu-de.md`, chạy hai lệnh nhập bài. Không đăng, không deploy, không sửa code.
+Muốn chạy tay: mở `claude` trong thư mục code và gõ "viết 1 bài SEO" (skill `seo-writer`).
+
 ## Nhịp viết
 
 2–4 bài/tháng, mỗi bài gắn với dự án hoặc câu hỏi thật, tốt hơn 30 bài AI chung chung.
@@ -80,6 +116,7 @@ Google hạ thứ hạng nội dung sản xuất hàng loạt không có giá tr
 
 ## Ghi chú kỹ thuật
 
+- Lượt tự động: `scripts/seo-write.mjs`, `scripts/seo-publish.mjs` (+ `seo-lib.mjs`), `src/scripts/seo-context.ts`, `src/scripts/publish-due.ts`, skill `.claude/skills/seo-writer`.
 - Bảng `posts` (Payload, có bản nháp). Code: `src/collections/Posts.ts`, chuyển Markdown: `src/collections/posts/fromMarkdown.ts`.
 - Trang web: `/bai-viet` (danh sách), `/bai-viet/<đường dẫn>` (bài, có dữ liệu có cấu trúc `BlogPosting`, canonical, Open Graph).
 - Xuất tĩnh: trang bài có `generateStaticParams`, chạy được với `npm run export` của nhánh `seo-services`.

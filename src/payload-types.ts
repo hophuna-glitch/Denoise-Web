@@ -224,7 +224,7 @@ export interface Media {
   };
 }
 /**
- * AI chỉ tạo bản nháp. Bài chỉ đăng được khi đã tích “Đã có người đọc duyệt”.
+ * AI chỉ tạo bản nháp. Bài chỉ đăng được khi đã tích “Đã có người đọc duyệt”. Đã duyệt mà chưa bấm Đăng: máy văn phòng tự đăng dần (xem Hẹn ngày đăng).
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "posts".
@@ -286,6 +286,10 @@ export interface Post {
    * Đã kiểm tra giá, chính sách, tên khách, số liệu là thật. Bắt buộc trước khi đăng.
    */
   reviewed?: boolean | null;
+  /**
+   * Chỉ áp dụng cho bài đã tích duyệt. Có ngày: máy văn phòng tự đăng từ ngày đó. Để trống: vào hàng chờ, mỗi lượt đăng 1 bài. Muốn đăng ngay thì bấm Đăng.
+   */
+  publishOn?: string | null;
   aiAssisted?: boolean | null;
   /**
    * Để trống: lấy ngày bấm Đăng.
@@ -476,6 +480,7 @@ export interface PostsSelect<T extends boolean = true> {
         focusKeyword?: T;
       };
   reviewed?: T;
+  publishOn?: T;
   aiAssisted?: T;
   publishedAt?: T;
   sourceNotes?: T;

@@ -2,3 +2,4 @@
 *.md
 !README.md
 !_mau.md
+*.log
