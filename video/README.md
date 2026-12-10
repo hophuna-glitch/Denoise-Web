@@ -35,8 +35,15 @@ npx remotion render denoise-web-journey out/denoise-web-journey.mp4
 - Màu, font, lưới, hạt: `src/videos/denoise-web-journey/parts.tsx`.
 - Ảnh chụp web thật: `public/shots/`. Font: `public/fonts/` (lấy từ web, không cần mạng khi render).
 
+## Âm thanh
+
+- Hiệu ứng âm thanh hướng "tín hiệu" + whoosh: nhiễu rè tan dần lúc mở đầu, click, tick, chạm kim loại ở màu Steel, tiếng gõ thước, 5 tick khi khoanh số, tiếng trầm ở câu kết.
+- Tất cả tổng hợp bằng code trong `scripts/make-sfx.py` (không dùng âm thanh có bản quyền), file nằm ở `public/sfx/`. Tạo lại: `python3 scripts/make-sfx.py` (cần numpy).
+- Vị trí từng tiếng: các dòng `<Sfx ... />` trong `scenes.tsx`. Độ lớn chung: `SFX_GAIN` trong `parts.tsx` (hạ xuống 0.4–0.5 khi có giọng nói).
+- Muốn thay bằng âm thanh từ thư viện (Artlist, Epidemic…): chép file đè lên đúng tên trong `public/sfx/`.
+
 ## Ghi chú
 
-- Chưa có giọng nói và nhạc. Có file thu âm thì đặt vào `public/` và thêm `<Audio>` trong `index.tsx`, rồi canh lại độ dài các cảnh theo giọng.
+- Chưa có giọng nói và nhạc nền. Có file thu âm thì đặt vào `public/` và thêm `<Audio>` trong `index.tsx`, rồi canh lại độ dài các cảnh theo giọng.
 - Các component remocn đã được sửa nhẹ cho video này (đánh dấu `DeNoise:` trong code): dùng font của web thay Google Fonts, `per-character-rise` nhận font và căn trái, `index-list` hiện ô màu, `up-close` sửa lỗi dính chữ.
 - `review.mjs`: render ảnh tĩnh để kiểm tra nhanh, ví dụ `node review.mjs 40 300 900` (số khung 60 fps).

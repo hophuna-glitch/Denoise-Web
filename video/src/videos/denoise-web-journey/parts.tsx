@@ -1,6 +1,6 @@
 import { loadFont } from "@remotion/fonts";
 import { useLayoutEffect, useRef } from "react";
-import { Easing, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { Audio, Easing, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 
 // Màu và chữ lấy đúng từ web (DESIGN.md + hero của denoiseproduction.vn).
 export const C = {
@@ -165,5 +165,19 @@ export function Stroke({ d, p, width = 2, color = C.mist, len = 2000 }: { d: str
     <svg width={W} height={H} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
       <path d={d} fill="none" stroke={color} strokeWidth={width} strokeDasharray={len} strokeDashoffset={len * (1 - p)} strokeLinecap="round" strokeLinejoin="round" />
     </svg>
+  );
+}
+
+/**
+ * Hiệu ứng âm thanh (public/sfx, tạo bằng scripts/make-sfx.py). `at` tính theo khung 30 fps của cảnh.
+ * Khi thêm giọng nói: hạ SFX_GAIN xuống khoảng 0.4–0.5 để hiệu ứng nằm dưới giọng.
+ */
+export const SFX_GAIN = 1;
+export function Sfx({ name, at, volume = 0.5 }: { name: string; at: number; volume?: number }) {
+  const { F } = useT();
+  return (
+    <Sequence from={F(at)} layout="none">
+      <Audio src={staticFile(`sfx/${name}.wav`)} volume={volume * SFX_GAIN} />
+    </Sequence>
   );
 }

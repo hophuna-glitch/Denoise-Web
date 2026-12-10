@@ -3,7 +3,7 @@ import { IndexList } from "@/components/remocn/index-list";
 import { PerCharacterRise } from "@/components/remocn/per-character-rise";
 import { RulerAlign } from "@/components/remocn/ruler-align";
 import { UpClose } from "@/components/remocn/up-close";
-import { C, DotMark, EASE_IO, Grain, Grid, Label, MONO, SANS, Stroke, Wordmark, useT } from "./parts";
+import { C, DotMark, EASE, EASE_IO, Grain, Grid, Label, MONO, SANS, Sfx, Stroke, Wordmark, useT } from "./parts";
 
 const MOB = staticFile("shots/mob-hero.jpg"); // 1170 × 2532 (hero mobile thật)
 const DESK = staticFile("shots/desk-hero.jpg"); // 2880 × 1800 (hero desktop thật)
@@ -35,6 +35,9 @@ export function S1Open() {
   return (
     <Ink>
       <Grid p={k(0, 30, EASE_IO)} />
+      <Sfx name="static" at={0} volume={0.55} />
+      <Sfx name="line" at={18} volume={0.45} />
+      <Sfx name="tick" at={70} volume={0.6} />
       <Label opacity={k(6, 20)}>/ 00 Bản vẽ · x 0 · y 0</Label>
       <Line text="Trước khi có web," at={8} y={225} />
       <Line text="có một tờ giấy kẻ ô." at={16} y={320} />
@@ -66,6 +69,9 @@ export function S2Idea() {
   return (
     <Ink>
       <Grid />
+      <Sfx name="whoosh" at={0} volume={0.5} />
+      {[18, 24, 30].map((a) => <Sfx key={a} name="click" at={a} volume={0.5} />)}
+      <Sfx name="swipe" at={95} volume={0.3} />
       <AbsoluteFill style={{ opacity: out }}>
         <Label opacity={k(0, 12)}>/ 01 Ý tưởng</Label>
         <div style={{ position: "absolute", inset: 0, opacity: k(4, 24) }}>
@@ -106,6 +112,9 @@ export function S3Color() {
   return (
     <Ink>
       <Grid />
+      <Sfx name="whoosh" at={0} volume={0.5} />
+      <Sfx name="metal" at={58} volume={0.45} />
+      <Sfx name="blip" at={106} volume={0.55} />
       <AbsoluteFill style={{ opacity: 1 - k(86, 98) }}>
         <Sequence durationInFrames={F(100)}>
           <IndexList items={names.map((n, i) => `${n}  ${sw[i]}`)} swatches={sw} highlight={2} title="Xanh thép" countLabel="màu" logo={<DotMark size={46} />} accent={C.steel} ink={C.frost} background="transparent" fontFamily={SANS} grain={false} theme="dark" speed={1.4} />
@@ -135,6 +144,12 @@ export function S4Type() {
   return (
     <Ink>
       <Grid />
+      <Sfx name="whoosh" at={0} volume={0.5} />
+      <Sfx name="swipe" at={9} volume={0.25} />
+      {/* 2 nhịp gõ của thước (ruler-align: tap 112 và 130, speed 1.5) */}
+      <Sfx name="snap" at={75} volume={0.6} />
+      <Sfx name="snap" at={87} volume={0.6} />
+      {[1, 2, 3, 4, 5].map((i) => <Sfx key={i} name={`tick${i}`} at={118 + (i - 1) * 9} volume={0.5} />)}
       <Label opacity={k(0, 12) * (1 - k(98, 108))}>/ 03 Chữ · trước</Label>
       <AbsoluteFill style={{ opacity: 1 - k(98, 110) }}>
         <Sequence durationInFrames={F(112)}>
@@ -174,6 +189,8 @@ export function S5Layout() {
   return (
     <Ink>
       <Grid />
+      <Sfx name="whoosh" at={0} volume={0.5} />
+      <Sfx name="swipe" at={48} volume={0.45} />
       <Label opacity={k(0, 12)}>/ 04 Bố cục · phác thảo → thật</Label>
       <div style={{ position: "absolute", left: fx, top: fy, width: fw, height: fh, perspective: 1600 }}>
         <div style={{ position: "absolute", inset: 0, transform: `rotateX(${tilt * 16}deg) scale(${1 - tilt * 0.06})`, transformOrigin: "50% 40%" }}>
@@ -198,6 +215,12 @@ export function S5Layout() {
   );
 }
 
+// Lúc từng chấm logo bắt đầu nở (DotMark: chấm i hiện khi EASE((t − 14) / 28) ≥ i × 0.025); lấy 8 chấm cho thưa.
+const popTimes = [0, 2, 4, 6, 8, 10, 12, 15].map((i) => {
+  for (let t = 14; t <= 42; t += 0.25) if (EASE((t - 14) / 28) >= i * 0.025) return t;
+  return 42;
+});
+
 /* 6 · Kết: dựng logo lưới chấm từ đường kẻ → web thật trong trình duyệt, nền xanh thép của hero */
 export function S6End() {
   const { k } = useT();
@@ -213,6 +236,9 @@ export function S6End() {
   return (
     <AbsoluteFill style={{ background: C.ink }}>
       <Grid opacity={1 - hero} />
+      <Sfx name="whoosh" at={0} volume={0.5} />
+      {popTimes.map((at, i) => <Sfx key={i} name={`pop${(i % 4) + 1}`} at={at} volume={0.35} />)}
+      <Sfx name="boom" at={84} volume={0.7} />
       <AbsoluteFill
         style={{
           opacity: hero,
