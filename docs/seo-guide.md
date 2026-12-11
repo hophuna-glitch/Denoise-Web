@@ -89,6 +89,22 @@ Lượt đăng chọn bài thế này:
 - Bài chưa duyệt, hoặc còn chữ `[CẦN BỔ SUNG]`: không bao giờ đăng.
 - Admin đang mở (`npm run dev`, cổng 3000): bỏ lượt, vì xuất web tĩnh đụng thư mục của admin. Duyệt xong nhớ tắt cửa sổ admin.
 
+### Xếp lịch đăng trước (một tuần, một tháng)
+
+Bài đã duyệt chưa có ngày thì xếp lịch bằng một lệnh, bot sẽ tự đăng đúng ngày:
+
+```bash
+node scripts/seo-schedule.mjs --ngay 7 --thu     # xem thử lịch 1 tuần tới, chưa ghi
+node scripts/seo-schedule.mjs --ngay 30          # xếp lịch cho 30 ngày tới
+node scripts/seo-schedule.mjs --ngay 30 --moi-tuan 3   # 3 bài mỗi tuần (thứ 2, 4, 6)
+```
+
+- `--moi-tuan` 1 đến 5; mặc định 2 là thứ 3 và thứ 6, khớp lượt đăng ở bảng trên.
+- Không ưu tiên chủ đề: bài nào duyệt trước có lịch sớm hơn. Ngày hết bài thì để trống, bot không đăng thay.
+- Chỉ xếp bài đã duyệt, không còn `[CẦN BỔ SUNG]`. Bài đã có **Hẹn ngày đăng** giữ nguyên ngày; ngày đã có bài thì không xếp trùng. Chạy lại nhiều lần vẫn an toàn.
+- Lệnh cuối báo còn bao nhiêu ngày trống vì thiếu bài đã duyệt: đó là tín hiệu để viết thêm.
+- Đặt chạy ngày 1 hàng tháng: `schtasks /Create /TN "DeNoise SEO xep lich" /SC MONTHLY /D 1 /ST 08:00 /TR "cmd /c cd /d C:\DeNoise-Web && node scripts\seo-schedule.mjs --ngay 30"`
+
 Xem thử lượt đăng mà không đăng: `node scripts/seo-publish.mjs --thu`. Nhật ký: `seo-drafts/_nhat-ky.log`.
 
 ### Cài một lần
@@ -116,7 +132,7 @@ Google hạ thứ hạng nội dung sản xuất hàng loạt không có giá tr
 
 ## Ghi chú kỹ thuật
 
-- Lượt tự động: `scripts/seo-write.mjs`, `scripts/seo-publish.mjs` (+ `seo-lib.mjs`), `src/scripts/seo-context.ts`, `src/scripts/publish-due.ts`, skill `.claude/skills/seo-writer`.
+- Lượt tự động: `scripts/seo-write.mjs`, `scripts/seo-publish.mjs`, `scripts/seo-schedule.mjs` (+ `seo-lib.mjs`), `src/scripts/seo-context.ts`, `src/scripts/publish-due.ts`, `src/scripts/seo-schedule.ts`, skill `.claude/skills/seo-writer`.
 - Bảng `posts` (Payload, có bản nháp). Code: `src/collections/Posts.ts`, chuyển Markdown: `src/collections/posts/fromMarkdown.ts`.
 - Trang web: `/bai-viet` (danh sách), `/bai-viet/<đường dẫn>` (bài, có dữ liệu có cấu trúc `BlogPosting`, canonical, Open Graph).
 - Xuất tĩnh: trang bài có `generateStaticParams`, chạy được với `npm run export` của nhánh `seo-services`.

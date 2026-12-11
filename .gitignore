@@ -44,3 +44,5 @@ next-env.d.ts
 /denoise.db*
 /media
 .env
+# Thông tin nội bộ của team: không đưa lên git (repo này công khai)
+/docs/du-an-seo/rieng-tu/
